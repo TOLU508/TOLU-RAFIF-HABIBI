@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KAI Express — Pemesanan Tiket Kereta Api</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="tolu2.css">
+  <script src="tolu (4).js" defer></script>
+  </style>
+</head>
+
+<body>
+
+  <!-- AUTH MODAL -->
+  <div class="modal-overlay" id="auth-modal" onclick="handleOverlayClick(event)">
+    <div class="modal" id="modal-box">
+      <div class="modal-header-strip">
+        <div class="modal-brand">KAI <span>Express</span></div>
+        <div class="modal-subtitle" id="modal-strip-subtitle">Selamat datang kembali</div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-tabs" id="modal-tabs">
+        <button class="modal-tab active" id="tab-login" onclick="switchTab('login')">Masuk</button>
+        <button class="modal-tab" id="tab-register" onclick="switchTab('register')">Daftar</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-panel active" id="panel-login">
+          <div class="mform-group"><label class="mform-label">Email</label>
+            <div class="mform-input-wrap"><span class="mform-icon">✉️</span><input type="email" class="mform-input"
+                id="login-email" placeholder="email@contoh.com" oninput="clearError('login-email-err')"></div>
+            <div class="mform-error" id="login-email-err">Email tidak valid</div>
+          </div>
+          <div class="mform-group"><label class="mform-label">Kata Sandi</label>
+            <div class="mform-input-wrap"><span class="mform-icon">🔒</span><input type="password" class="mform-input"
+                id="login-password" placeholder="Masukkan kata sandi" oninput="clearError('login-pw-err')"
+                onkeydown="if(event.key==='Enter')submitLogin()"><button class="toggle-pw"
+                onclick="togglePw('login-password',this)">👁</button></div>
+            <div class="mform-error" id="login-pw-err">Kata sandi salah</div>
+          </div>
+          <div class="forgot-link"><a onclick="showForgot()">Lupa kata sandi?</a></div>
+          <button class="btn-modal-submit" id="btn-login" onclick="submitLogin()"><span class="spinner"
+              id="login-spinner"></span><span id="login-btn-text">Masuk ke Akun</span></button>
+          <div class="modal-divider">atau masuk dengan</div>
+          <div class="social-btns"><button class="btn-social" onclick="socialLogin('Google')">🌐 Google</button><button
+              class="btn-social" onclick="socialLogin('Facebook')">📘 Facebook</button></div>
+          <div style="text-align:center;margin-top:1.25rem;font-size:.82rem;color:var(--gray)">Belum punya akun? <a
+              style="color:var(--maroon);font-weight:600;cursor:pointer" onclick="switchTab('register')">Daftar
+              sekarang</a></div>
+          <div class="modal-success" id="login-success">
+            <div class="success-icon">🎉</div>
+            <h3 id="login-success-name">Halo, Budi!</h3>
+            <p>Berhasil masuk. Mengalihkan halaman...</p>
+          </div>
+        </div>
+        <div class="modal-panel" id="panel-register">
+          <div class="name-row">
+            <div class="mform-group"><label class="mform-label">Nama Depan</label>
+              <div class="mform-input-wrap"><span class="mform-icon">👤</span><input type="text" class="mform-input"
+                  id="reg-firstname" placeholder="Budi" oninput="clearError('reg-name-err')"></div>
+            </div>
+            <div class="mform-group"><label class="mform-label">Nama Belakang</label>
+              <div class="mform-input-wrap"><span class="mform-icon">👤</span><input type="text" class="mform-input"
+                  id="reg-lastname" placeholder="Santoso"></div>
+            </div>
+          </div>
+          <div class="mform-error" id="reg-name-err" style="margin-top:-6px;margin-bottom:10px">Nama tidak boleh kosong
+          </div>
+          <div class="mform-group"><label class="mform-label">Email</label>
+            <div class="mform-input-wrap"><span class="mform-icon">✉️</span><input type="email" class="mform-input"
+                id="reg-email" placeholder="email@contoh.com" oninput="clearError('reg-email-err')"></div>
+            <div class="mform-error" id="reg-email-err">Format email tidak valid</div>
+          </div>
+          <div class="mform-group"><label class="mform-label">No. HP / WhatsApp</label>
+            <div class="mform-input-wrap"><span class="mform-icon">📱</span><input type="tel" class="mform-input"
+                id="reg-phone" placeholder="08xxxxxxxxxx" oninput="clearError('reg-phone-err')"></div>
+            <div class="mform-error" id="reg-phone-err">Nomor HP tidak valid</div>
+          </div>
+          <div class="mform-group"><label class="mform-label">Kata Sandi</label>
+            <div class="mform-input-wrap"><span class="mform-icon">🔒</span><input type="password" class="mform-input"
+                id="reg-password" placeholder="Min. 8 karakter"
+                oninput="checkPwStrength(this.value);clearError('reg-pw-err')"><button class="toggle-pw"
+                onclick="togglePw('reg-password',this)">👁</button></div>
+            <div class="mform-error" id="reg-pw-err">Kata sandi minimal 8 karakter</div>
+            <div class="pw-strength" id="pw-strength">
+              <div class="pw-bars">
+                <div class="pw-bar" id="bar1"></div>
+                <div class="pw-bar" id="bar2"></div>
+                <div class="pw-bar" id="bar3"></div>
+                <div class="pw-bar" id="bar4"></div>
+              </div>
+              <div class="pw-label" id="pw-label">Masukkan kata sandi</div>
+            </div>
+          </div>
+          <div class="mform-group"><label class="mform-label">Konfirmasi Kata Sandi</label>
+            <div class="mform-input-wrap"><span class="mform-icon">🔒</span><input type="password" class="mform-input"
+                id="reg-confirm-pw" placeholder="Ulangi kata sandi" oninput="clearError('reg-confirm-err')"><button
+                class="toggle-pw" onclick="togglePw('reg-confirm-pw',this)">👁</button></div>
+            <div class="mform-error" id="reg-confirm-err">Kata sandi tidak cocok</div>
+          </div>
+          <label class="mform-check"><input type="checkbox" id="reg-agree">Saya menyetujui <a href="#">Syarat &
+              Ketentuan</a> dan <a href="#">Kebijakan Privasi</a> KAI Express</label>
+          <button class="btn-modal-submit" id="btn-register" onclick="submitRegister()"><span class="spinner"
+              id="reg-spinner"></span><span id="reg-btn-text">Buat Akun Gratis</span></button>
+          <div style="text-align:center;margin-top:1.25rem;font-size:.82rem;color:var(--gray)">Sudah punya akun? <a
+              style="color:var(--maroon);font-weight:600;cursor:pointer" onclick="switchTab('login')">Masuk di sini</a>
+          </div>
+          <div class="modal-success" id="reg-success">
+            <div class="success-icon">✅</div>
+            <h3>Akun Berhasil Dibuat!</h3>
+            <p>Selamat datang di KAI Express.</p>
+          </div>
+        </div>
+        <div class="forgot-panel" id="panel-forgot">
+          <button class="back-btn" onclick="showLoginPanel()">← Kembali ke Masuk</button>
+          <div class="alert-info">ℹ️ Masukkan email Anda dan kami akan mengirimkan tautan reset kata sandi.</div>
+          <div class="mform-group"><label class="mform-label">Email Terdaftar</label>
+            <div class="mform-input-wrap"><span class="mform-icon">✉️</span><input type="email" class="mform-input"
+                id="forgot-email" placeholder="email@contoh.com" oninput="clearError('forgot-err')"></div>
+            <div class="mform-error" id="forgot-err">Email tidak valid</div>
+          </div>
+          <button class="btn-modal-submit" id="btn-forgot" onclick="submitForgot()"><span class="spinner"
+              id="forgot-spinner"></span><span id="forgot-btn-text">Kirim Tautan Reset</span></button>
+          <div class="modal-success" id="forgot-success">
+            <div class="success-icon">📧</div>
+            <h3>Email Terkirim!</h3>
+            <p>Cek inbox Anda untuk tautan reset kata sandi.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFIL MODAL -->
+  <div class="modal-overlay" id="profil-modal" onclick="if(event.target===this)closeProfilModal()">
+    <div class="modal big-modal" style="max-width:600px">
+      <div class="modal-header-strip">
+        <div class="modal-brand">KAI <span>Express</span></div>
+        <div class="modal-subtitle" id="profil-modal-title">Profil Saya</div>
+        <button class="modal-close" onclick="closeProfilModal()">✕</button>
+      </div>
+      <div style="display:flex;background:var(--gray-light);margin:1.5rem 1.5rem 0;border-radius:12px;padding:4px">
+        <button class="modal-tab active" id="ptab-profil" onclick="switchProfilTab('profil')">👤 Profil</button>
+        <button class="modal-tab" id="ptab-riwayat" onclick="switchProfilTab('riwayat')">🎫 Riwayat</button>
+        <button class="modal-tab" id="ptab-loyalty" onclick="switchProfilTab('loyalty')">⭐ Loyalty</button>
+      </div>
+      <div class="modal-body" style="max-height:70vh;overflow-y:auto">
+        <div id="ppanel-profil" style="display:block">
+          <div style="text-align:center;margin-bottom:1.5rem">
+            <div class="profile-avatar-big" id="profil-avatar-big">B</div>
+            <div style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700" id="profil-fullname">Budi
+              Santoso</div>
+            <div style="font-size:.8rem;color:var(--gray)" id="profil-email-disp">budi@email.com</div>
+          </div>
+          <div id="profil-view-mode">
+            <div style="background:var(--gray-light);border-radius:12px;padding:1.25rem;margin-bottom:1rem">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+                <div>
+                  <div
+                    style="font-size:.7rem;color:var(--gray);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">
+                    Nama Depan</div>
+                  <div style="font-weight:600" id="pv-firstname">Budi</div>
+                </div>
+                <div>
+                  <div
+                    style="font-size:.7rem;color:var(--gray);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">
+                    Nama Belakang</div>
+                  <div style="font-weight:600" id="pv-lastname">Santoso</div>
+                </div>
+                <div>
+                  <div
+                    style="font-size:.7rem;color:var(--gray);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">
+                    Email</div>
+                  <div style="font-weight:600" id="pv-email">budi@email.com</div>
+                </div>
+                <div>
+                  <div
+                    style="font-size:.7rem;color:var(--gray);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">
+                    No. HP</div>
+                  <div style="font-weight:600" id="pv-phone">081234567890</div>
+                </div>
+              </div>
+            </div>
+            <button class="btn-modal-submit" onclick="showEditMode()">✏️ Edit Profil</button>
+          </div>
+          <div id="profil-edit-mode" style="display:none">
+            <div class="profile-form-grid" style="margin-bottom:1rem">
+              <div class="mform-group"><label class="mform-label">Nama Depan</label>
+                <div class="mform-input-wrap"><span class="mform-icon">👤</span><input type="text" class="mform-input"
+                    id="edit-firstname"></div>
+              </div>
+              <div class="mform-group"><label class="mform-label">Nama Belakang</label>
+                <div class="mform-input-wrap"><span class="mform-icon">👤</span><input type="text" class="mform-input"
+                    id="edit-lastname"></div>
+              </div>
+              <div class="mform-group"><label class="mform-label">Email</label>
+                <div class="mform-input-wrap"><span class="mform-icon">✉️</span><input type="email" class="mform-input"
+                    id="edit-email"></div>
+              </div>
+              <div class="mform-group"><label class="mform-label">No. HP</label>
+                <div class="mform-input-wrap"><span class="mform-icon">📱</span><input type="tel" class="mform-input"
+                    id="edit-phone"></div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="btn-modal-submit" onclick="saveProfile()" style="flex:1">💾 Simpan Perubahan</button>
+              <button onclick="hideEditMode()"
+                style="flex:1;padding:13px;border:1.5px solid var(--maroon);border-radius:12px;background:var(--white);color:var(--maroon);font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif">Batal</button>
+            </div>
+          </div>
+        </div>
+        <div id="ppanel-riwayat" style="display:none">
+          <div style="margin-bottom:1rem;font-size:.85rem;color:var(--gray)">Riwayat pembelian tiket Anda</div>
+          <div id="riwayat-list"></div>
+        </div>
+        <div id="ppanel-loyalty" style="display:none">
+          <div
+            style="background:linear-gradient(135deg,var(--maroon-dark),var(--maroon));border-radius:16px;padding:1.5rem;color:#fff;margin-bottom:1.5rem;text-align:center">
+            <div style="font-size:.8rem;opacity:.7;margin-bottom:.5rem">Total KAI Points</div>
+            <div style="font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;color:var(--gold)"
+              id="loyalty-points">5.000</div>
+            <div style="font-size:.75rem;opacity:.7;margin-top:.25rem">≈ Rp 50.000 diskon</div>
+          </div>
+          <div style="background:var(--gray-light);border-radius:12px;padding:1rem;margin-bottom:.75rem">
+            <div style="font-weight:600;margin-bottom:.5rem;font-size:.9rem">🏆 Member Platinum</div>
+            <div style="font-size:.8rem;color:var(--gray);margin-bottom:.5rem">Selamat! Anda telah mencapai level
+              tertinggi
+              Platinum</div>
+            <div style="background:#e0d0d0;border-radius:4px;height:8px">
+              <div style="background:var(--gold);border-radius:4px;height:8px;width:100%"></div>
+            </div>
+          </div>
+          <div style="font-size:.8rem;color:var(--gray);text-align:center">Dapatkan 1 poin untuk setiap Rp 10.000
+            pembelian tiket</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <a class="logo" onclick="showSection('home')">
+        <div class="logo-icon">🚂</div><span class="logo-text">KAI <span>Express</span></span>
+      </a>
+      <nav>
+        <a class="active" id="nav-beranda" onclick="navClick('home')">Beranda</a>
+        <a id="nav-jadwal" onclick="navClick('jadwal')">Jadwal</a>
+        <a id="nav-cek-pesanan" onclick="navClick('cek-pesanan')">Cek Pesanan</a>
+        <a id="nav-promo" onclick="navClick('promo-page')">Promo</a>
+        <a id="nav-bantuan" onclick="navClick('bantuan')">Bantuan</a>
+      </nav>
+      <div class="header-auth" id="header-auth">
+        <button class="btn-header-outline" onclick="openModal('login')">Masuk</button>
+        <button class="btn-header" onclick="openModal('register')">Daftar</button>
+      </div>
+      <div class="user-pill" id="user-pill" style="display:none" onclick="toggleDropdown(event)">
+        <div class="user-avatar" id="user-avatar-initial">B</div>
+        <div class="user-name" id="user-pill-name">Budi</div>
+        <span style="color:rgba(255,255,255,.7);font-size:.7rem">▾</span>
+        <div class="user-dropdown" id="user-dropdown">
+          <div class="dropdown-header">
+            <div class="d-name" id="dd-name">Budi Santoso</div>
+            <div class="d-email" id="dd-email">budi@email.com</div>
+          </div>
+          <button class="dropdown-item" onclick="openProfilModal('profil')">👤 Profil Saya</button>
+          <button class="dropdown-item" onclick="openProfilModal('riwayat')">🎫 Riwayat Pesanan</button>
+          <button class="dropdown-item" onclick="openProfilModal('loyalty')">⭐ KAI Loyalty Points</button>
+          <button class="dropdown-item danger" onclick="logout()">🚪 Keluar</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- STEPS BAR -->
+  <div class="steps-bar" id="steps-bar" style="display:none">
+    <div class="steps-inner">
+      <div class="step-item done" id="step1">
+        <div class="step-num">✓</div><span class="step-label">Cari Tiket</span>
+      </div>
+      <div class="step-item" id="step2">
+        <div class="step-num">2</div><span class="step-label">Pilih Kereta</span>
+      </div>
+      <div class="step-item" id="step3">
+        <div class="step-num">3</div><span class="step-label">Pilih Kursi</span>
+      </div>
+      <div class="step-item" id="step4">
+        <div class="step-num">4</div><span class="step-label">Data Penumpang</span>
+      </div>
+      <div class="step-item" id="step5">
+        <div class="step-num">5</div><span class="step-label">Pembayaran</span>
+      </div>
+      <div class="step-item" id="step6">
+        <div class="step-num">6</div><span class="step-label">E-Tiket</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= HOME ======= -->
+  <div id="home-section">
+    <div class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">🎉 Promo Lebaran — Diskon hingga 40%</div>
+        <h1>Pesan Tiket Kereta<br><em>Cepat, Mudah & Aman</em></h1>
+        <p>Jelajahi Indonesia dengan nyaman bersama KAI Express</p>
+        <div class="booking-card">
+          <div class="trip-tabs">
+            <button class="trip-tab active" onclick="setTripType(this,'sekali')">⬈ Sekali Jalan</button>
+            <button class="trip-tab" onclick="setTripType(this,'pulang')">⇄ Pulang Pergi</button>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">🚉 Stasiun Asal</label><select class="form-select"
+                id="from-station">
+                <option value="">Pilih Stasiun Asal</option>
+                <option value="GMR">Gambir (GMR) — Jakarta</option>
+                <option value="PSE">Pasar Senen (PSE) — Jakarta</option>
+                <option value="YK">Yogyakarta (YK)</option>
+                <option value="BD">Bandung (BD)</option>
+                <option value="SGU">Surabaya Gubeng (SGU)</option>
+                <option value="SMT">Semarang Tawang (SMT)</option>
+                <option value="SLO">Solo Balapan (SLO)</option>
+                <option value="ML">Malang (ML)</option>
+                <option value="PLB">Palembang (KPT)</option>
+                <option value="MDN">Medan (MDN)</option>
+              </select></div>
+            <button class="swap-btn" onclick="swapStations()" title="Tukar Stasiun">⇄</button>
+            <div class="form-group"><label class="form-label">🏁 Stasiun Tujuan</label><select class="form-select"
+                id="to-station">
+                <option value="">Pilih Stasiun Tujuan</option>
+                <option value="GMR">Gambir (GMR) — Jakarta</option>
+                <option value="PSE">Pasar Senen (PSE) — Jakarta</option>
+                <option value="YK">Yogyakarta (YK)</option>
+                <option value="BD">Bandung (BD)</option>
+                <option value="SGU">Surabaya Gubeng (SGU)</option>
+                <option value="SMT">Semarang Tawang (SMT)</option>
+                <option value="SLO">Solo Balapan (SLO)</option>
+                <option value="ML">Malang (ML)</option>
+                <option value="PLB">Palembang (KPT)</option>
+                <option value="MDN">Medan (MDN)</option>
+              </select></div>
+            <div class="form-group"><label class="form-label">📅 Tanggal Berangkat</label><input type="date"
+                class="form-input" id="depart-date"></div>
+            <div class="form-group"><label class="form-label">👥 Penumpang</label>
+              <div class="passenger-group"><button class="pax-btn" onclick="changePax(-1)">−</button><span
+                  class="pax-count" id="pax-count">1</span><span
+                  style="font-size:.8rem;color:var(--gray)">Dewasa</span><button class="pax-btn"
+                  onclick="changePax(1)">+</button></div>
+            </div>
+            <div class="form-group"><label class="form-label" style="opacity:0">_</label><button class="search-btn"
+                onclick="searchTrains()">🔍 Cari Kereta</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="section" style="background:var(--white)">
+      <div class="section-inner">
+        <div class="section-header">
+          <div class="section-label">✦ Populer</div>
+          <div class="section-title">Rute Favorit Pelanggan</div>
+        </div>
+        <div class="routes-grid">
+          <div class="route-card" onclick="quickSearch('GMR','YK','Gambir','Yogyakarta')">
+            <div class="route-icon">🏛️</div>
+            <div class="route-info">
+              <div class="route-cities">Jakarta → Yogyakarta</div>
+              <div class="route-meta">±7 jam • 12 kereta/hari</div>
+            </div>
+            <div class="route-price">Rp145rb</div>
+          </div>
+          <div class="route-card" onclick="quickSearch('GMR','BD','Gambir','Bandung')">
+            <div class="route-icon">🌸</div>
+            <div class="route-info">
+              <div class="route-cities">Jakarta → Bandung</div>
+              <div class="route-meta">±3 jam • 20 kereta/hari</div>
+            </div>
+            <div class="route-price">Rp80rb</div>
+          </div>
+          <div class="route-card" onclick="quickSearch('GMR','SGU','Gambir','Surabaya')">
+            <div class="route-icon">⛵</div>
+            <div class="route-info">
+              <div class="route-cities">Jakarta → Surabaya</div>
+              <div class="route-meta">±9 jam • 8 kereta/hari</div>
+            </div>
+            <div class="route-price">Rp215rb</div>
+          </div>
+          <div class="route-card" onclick="quickSearch('YK','SLO','Yogyakarta','Solo')">
+            <div class="route-icon">🎭</div>
+            <div class="route-info">
+              <div class="route-cities">Yogyakarta → Solo</div>
+              <div class="route-meta">±1 jam • 30 kereta/hari</div>
+            </div>
+            <div class="route-price">Rp25rb</div>
+          </div>
+          <div class="route-card" onclick="quickSearch('BD','GMR','Bandung','Jakarta')">
+            <div class="route-icon">🌆</div>
+            <div class="route-info">
+              <div class="route-cities">Bandung → Jakarta</div>
+              <div class="route-meta">±3 jam • 20 kereta/hari</div>
+            </div>
+            <div class="route-price">Rp80rb</div>
+          </div>
+          <div class="route-card" onclick="quickSearch('SMT','GMR','Semarang','Jakarta')">
+            <div class="route-icon">🦁</div>
+            <div class="route-info">
+              <div class="route-cities">Semarang → Jakarta</div>
+              <div class="route-meta">±5 jam • 10 kereta/hari</div>
+            </div>
+            <div class="route-price">Rp175rb</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-inner">
+        <div class="section-header">
+          <div class="section-label">✦ Penawaran</div>
+          <div class="section-title">Promo Spesial Untuk Anda</div>
+        </div>
+        <div class="promo-grid">
+          <div class="promo-card" onclick="navClick('promo-page')">
+            <div class="promo-tag">Lebaran</div>
+            <div class="promo-title">Mudik Hemat 2025</div>
+            <div class="promo-desc">Diskon spesial untuk perjalanan pulang kampung</div>
+            <div class="promo-discount">40% OFF</div>
+            <div class="promo-code">MUDIK40</div>
+          </div>
+          <div class="promo-card" style="background:linear-gradient(135deg,#8b6914 0%,#c9a84c 100%)"
+            onclick="navClick('promo-page')">
+            <div class="promo-tag" style="background:var(--maroon);color:#fff">Weekend</div>
+            <div class="promo-title">Flash Sale Akhir Pekan</div>
+            <div class="promo-desc">Berlaku Sabtu–Minggu untuk semua rute</div>
+            <div class="promo-discount">25% OFF</div>
+            <div class="promo-code">WEEKEND25</div>
+          </div>
+          <div class="promo-card" style="background:linear-gradient(135deg,#1a3a5c 0%,#2d6a9f 100%)"
+            onclick="navClick('promo-page')">
+            <div class="promo-tag">Member</div>
+            <div class="promo-title">KAI Loyalty Member</div>
+            <div class="promo-desc">Daftar sekarang dan nikmati keuntungan eksklusif</div>
+            <div class="promo-discount">15% OFF</div>
+            <div class="promo-code">MEMBER15</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="section" style="background:var(--white)">
+      <div class="section-inner">
+        <div class="section-header">
+          <div class="section-label">✦ Layanan</div>
+          <div class="section-title">Mengapa Pilih KAI Express?</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.5rem">
+          <div style="text-align:center;padding:1.5rem">
+            <div style="font-size:2.5rem;margin-bottom:.75rem">🛡️</div>
+            <div style="font-weight:700;margin-bottom:6px">Aman & Terpercaya</div>
+            <div style="font-size:.825rem;color:var(--gray)">Dioperasikan oleh PT KAI resmi milik negara</div>
+          </div>
+          <div style="text-align:center;padding:1.5rem">
+            <div style="font-size:2.5rem;margin-bottom:.75rem">⚡</div>
+            <div style="font-weight:700;margin-bottom:6px">Pemesanan Cepat</div>
+            <div style="font-size:.825rem;color:var(--gray)">Proses booking kurang dari 3 menit</div>
+          </div>
+          <div style="text-align:center;padding:1.5rem">
+            <div style="font-size:2.5rem;margin-bottom:.75rem">💳</div>
+            <div style="font-weight:700;margin-bottom:6px">Banyak Metode Bayar</div>
+            <div style="font-size:.825rem;color:var(--gray)">Transfer bank, e-wallet, kartu kredit & debit</div>
+          </div>
+          <div style="text-align:center;padding:1.5rem">
+            <div style="font-size:2.5rem;margin-bottom:.75rem">🎫</div>
+            <div style="font-weight:700;margin-bottom:6px">E-Tiket Instan</div>
+            <div style="font-size:.825rem;color:var(--gray)">E-Tiket dikirim langsung ke email & WhatsApp</div>
+          </div>
+          <div style="text-align:center;padding:1.5rem">
+            <div style="font-size:2.5rem;margin-bottom:.75rem">🔄</div>
+            <div style="font-weight:700;margin-bottom:6px">Bisa Reschedule</div>
+            <div style="font-size:.825rem;color:var(--gray)">Ubah jadwal perjalanan kapan saja</div>
+          </div>
+          <div style="text-align:center;padding:1.5rem">
+            <div style="font-size:2.5rem;margin-bottom:.75rem">📞</div>
+            <div style="font-weight:700;margin-bottom:6px">CS 24 Jam</div>
+            <div style="font-size:.825rem;color:var(--gray)">Layanan pelanggan siap membantu kapan saja</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= JADWAL ======= -->
+  <div id="jadwal-section" style="display:none">
+    <div class="section"
+      style="background:linear-gradient(135deg,var(--maroon-dark),var(--maroon));padding-bottom:0;min-height:160px">
+      <div class="section-inner" style="color:#fff">
+        <div
+          style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,.7);margin-bottom:6px">
+          ✦ Jadwal Kereta</div>
+        <h2 style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:#fff;margin-bottom:1rem">
+          Jadwal Keberangkatan</h2>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;padding-bottom:1.5rem">
+          <select class="form-select" id="jadwal-from" style="max-width:200px">
+            <option value="">Semua Stasiun Asal</option>
+            <option value="GMR">Gambir — Jakarta</option>
+            <option value="YK">Yogyakarta</option>
+            <option value="BD">Bandung</option>
+            <option value="SGU">Surabaya Gubeng</option>
+            <option value="SMT">Semarang Tawang</option>
+          </select>
+          <select class="form-select" id="jadwal-to" style="max-width:200px">
+            <option value="">Semua Tujuan</option>
+            <option value="YK">Yogyakarta</option>
+            <option value="GMR">Gambir — Jakarta</option>
+            <option value="SGU">Surabaya Gubeng</option>
+            <option value="BD">Bandung</option>
+            <option value="SLO">Solo Balapan</option>
+          </select>
+          <input type="date" class="form-input" id="jadwal-date" style="max-width:180px">
+          <button class="search-btn" onclick="renderJadwal()">🔍 Cari Jadwal</button>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-inner">
+        <div id="jadwal-result">
+          <div style="overflow-x:auto">
+            <table class="jadwal-table" id="jadwal-table">
+              <thead>
+                <tr>
+                  <th>Nama Kereta</th>
+                  <th>No. KA</th>
+                  <th>Asal</th>
+                  <th>Tujuan</th>
+                  <th>Berangkat</th>
+                  <th>Tiba</th>
+                  <th>Durasi</th>
+                  <th>Kelas</th>
+                  <th>Harga</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="jadwal-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= CEK PESANAN ======= -->
+  <div id="cek-pesanan-section" style="display:none">
+    <div class="section" style="background:linear-gradient(135deg,var(--maroon-dark),var(--maroon));min-height:160px">
+      <div class="section-inner" style="color:#fff">
+        <div
+          style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,.7);margin-bottom:6px">
+          ✦ Pesanan</div>
+        <h2 style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:#fff;margin-bottom:1rem">
+          Cek Status Pesanan</h2>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <input type="text" class="form-input" id="cek-order-input"
+            placeholder="Masukkan No. Pesanan (contoh: KAI-20250407-XXXXX)" style="max-width:400px;flex:1">
+          <button class="search-btn" onclick="cekPesanan()">🔍 Cek Pesanan</button>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-inner">
+        <div id="cek-pesanan-result"></div>
+        <div id="riwayat-semua">
+          <div class="section-header">
+            <div class="section-label">✦ Riwayat</div>
+            <div class="section-title">Semua Pesanan</div>
+          </div>
+          <div id="all-orders-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= PROMO PAGE ======= -->
+  <div id="promo-page-section" style="display:none">
+    <div class="section" style="background:linear-gradient(135deg,var(--maroon-dark),var(--maroon));min-height:160px">
+      <div class="section-inner" style="color:#fff">
+        <div
+          style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,.7);margin-bottom:6px">
+          ✦ Penawaran</div>
+        <h2 style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:#fff">Promo & Penawaran
+          Spesial</h2>
+        <p style="color:rgba(255,255,255,.7);margin-top:.5rem">Temukan harga terbaik untuk perjalanan Anda</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-inner">
+        <div class="promo-grid" id="promo-full-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= BANTUAN ======= -->
+  <div id="bantuan-section" style="display:none">
+    <div class="section" style="background:linear-gradient(135deg,var(--maroon-dark),var(--maroon));min-height:160px">
+      <div class="section-inner" style="color:#fff">
+        <div
+          style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,.7);margin-bottom:6px">
+          ✦ Bantuan</div>
+        <h2 style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:#fff">Pusat Bantuan KAI
+          Express</h2>
+        <p style="color:rgba(255,255,255,.7);margin-top:.5rem">Kami siap membantu perjalanan Anda</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-inner">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2rem">
+          <div
+            style="background:var(--white);border-radius:16px;padding:1.5rem;box-shadow:var(--shadow);text-align:center;cursor:pointer;transition:all .2s;border:1.5px solid transparent"
+            onmouseover="this.style.borderColor='var(--maroon)'" onmouseout="this.style.borderColor='transparent'">
+            <div style="font-size:2rem;margin-bottom:.75rem">📞</div>
+            <div style="font-weight:700;margin-bottom:4px">Telepon CS</div>
+            <div style="font-size:.875rem;color:var(--gray)">121 (24 jam)</div>
+          </div>
+          <div
+            style="background:var(--white);border-radius:16px;padding:1.5rem;box-shadow:var(--shadow);text-align:center;cursor:pointer;transition:all .2s;border:1.5px solid transparent"
+            onmouseover="this.style.borderColor='var(--maroon)'" onmouseout="this.style.borderColor='transparent'">
+            <div style="font-size:2rem;margin-bottom:.75rem">💬</div>
+            <div style="font-weight:700;margin-bottom:4px">Live Chat</div>
+            <div style="font-size:.875rem;color:var(--gray)">cs@kai.id</div>
+          </div>
+          <div
+            style="background:var(--white);border-radius:16px;padding:1.5rem;box-shadow:var(--shadow);text-align:center;cursor:pointer;transition:all .2s;border:1.5px solid transparent"
+            onmouseover="this.style.borderColor='var(--maroon)'" onmouseout="this.style.borderColor='transparent'">
+            <div style="font-size:2rem;margin-bottom:.75rem">📱</div>
+            <div style="font-weight:700;margin-bottom:4px">WhatsApp</div>
+            <div style="font-size:.875rem;color:var(--gray)">08119899111</div>
+          </div>
+          <div
+            style="background:var(--white);border-radius:16px;padding:1.5rem;box-shadow:var(--shadow);text-align:center;cursor:pointer;transition:all .2s;border:1.5px solid transparent"
+            onmouseover="this.style.borderColor='var(--maroon)'" onmouseout="this.style.borderColor='transparent'">
+            <div style="font-size:2rem;margin-bottom:.75rem">🏢</div>
+            <div style="font-weight:700;margin-bottom:4px">Kantor KAI</div>
+            <div style="font-size:.875rem;color:var(--gray)">Jl. Perintis Kemerdekaan No.1, Bandung</div>
+          </div>
+        </div>
+        <div class="section-header">
+          <div class="section-label">✦ FAQ</div>
+          <div class="section-title">Pertanyaan yang Sering Diajukan</div>
+        </div>
+        <div id="faq-container"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= RESULTS ======= -->
+  <div id="results-section" class="section">
+    <div class="section-inner">
+      <div class="results-header">
+        <div>
+          <div class="results-route" id="results-title">Jakarta → Yogyakarta</div>
+          <div class="results-meta" id="results-meta">1 Penumpang Dewasa</div>
+        </div>
+        <button class="btn-action btn-action-secondary" onclick="showSection('home')"
+          style="font-size:.8rem;padding:8px 16px">⬅ Ubah Pencarian</button>
+      </div>
+      <div class="sort-bar" style="margin-bottom:1.5rem">
+        <span class="sort-label">Urutkan:</span>
+        <button class="sort-btn active" onclick="activateSort(this)">Harga Termurah</button>
+        <button class="sort-btn" onclick="activateSort(this)">Berangkat Paling Awal</button>
+        <button class="sort-btn" onclick="activateSort(this)">Durasi Terpendek</button>
+      </div>
+      <div id="train-list"></div>
+    </div>
+  </div>
+
+  <!-- ======= SEAT ======= -->
+  <div id="seat-section" class="section">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-label">✦ Kursi</div>
+        <div class="section-title">Pilih Kursi Anda</div>
+      </div>
+
+      <!-- DEMO PANEL -->
+      <div class="demo-panel">
+        <div>
+          <div class="demo-title">🔬 Mode Demo — Sistem Kursi Dinamis</div>
+          <div class="demo-desc">Kursi dimulai <strong>kosong</strong>. Setelah pemesanan, kursi otomatis terisi &
+            tersimpan. Coba simulasi booking penumpang lain!</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn-demo" onclick="simulateOtherBooking()">👥 Simulasi Booking Orang Lain</button>
+          <button class="btn-demo btn-demo-danger" onclick="resetSeatData()">🔄 Reset Semua Kursi</button>
+        </div>
+      </div>
+
+      <div class="seat-layout">
+        <div class="seat-map-wrapper">
+          <div class="seat-map-title">🚃 Gerbong 3 — Kelas <span id="seat-class-label">Eksekutif</span></div>
+
+          <!-- SEAT STATS -->
+          <div class="seat-stats" id="seat-stats"></div>
+
+          <!-- OCCUPANCY BAR -->
+          <div class="occupancy-bar-wrap">
+            <div class="occupancy-label">
+              <span>Tingkat Pengisian Kursi</span>
+              <span id="occupancy-pct">0%</span>
+            </div>
+            <div class="occupancy-bar">
+              <div class="occupancy-fill" id="occupancy-fill" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="seat-legend">
+            <div class="legend-item">
+              <div class="legend-dot legend-available"></div>Tersedia
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot legend-selected"></div>Pilihan Anda
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot legend-taken"></div>Sudah Terisi
+            </div>
+          </div>
+          <div style="text-align:center;font-size:.7rem;color:var(--gray);margin-bottom:10px;letter-spacing:1px">← Depan
+            (Lokomotif) &nbsp;&nbsp; Belakang →</div>
+          <div
+            style="text-align:center;font-size:.65rem;color:var(--gray);margin-bottom:12px;background:var(--gray-light);padding:5px 10px;border-radius:6px;display:inline-flex;align-items:center;gap:8px">
+            <span>A B</span><span style="width:12px;display:inline-block"></span><span>C D</span>
+          </div>
+          <div class="seat-grid" id="seat-grid"></div>
+        </div>
+        <div class="booking-summary-panel">
+          <div class="summary-title">📋 Ringkasan Pemesanan</div>
+          <div class="summary-row"><span class="summary-label">Kereta</span><span class="summary-value"
+              id="sum-train">—</span></div>
+          <div class="summary-row"><span class="summary-label">Rute</span><span class="summary-value"
+              id="sum-route">—</span></div>
+          <div class="summary-row"><span class="summary-label">Berangkat</span><span class="summary-value"
+              id="sum-depart">—</span></div>
+          <div class="summary-row"><span class="summary-label">Kelas</span><span class="summary-value"
+              id="sum-class">—</span></div>
+          <div class="summary-row"><span class="summary-label">Penumpang</span><span class="summary-value"
+              id="sum-pax">—</span></div>
+          <div class="summary-row"><span class="summary-label">Kursi Dipilih</span><span class="summary-value"
+              id="sum-seats">—</span></div>
+          <hr class="summary-divider">
+          <div class="summary-row"><span class="summary-label">Harga Tiket</span><span class="summary-value"
+              id="sum-price-base">—</span></div>
+          <div class="summary-row"><span class="summary-label">Biaya Layanan</span><span class="summary-value">Rp
+              7.500</span></div>
+          <div class="summary-total"><span>Total</span><span class="summary-total-amount" id="sum-total">—</span></div>
+          <button class="btn-book" onclick="goToPassenger()" id="btn-continue-seat" disabled
+            style="opacity:.5">Lanjutkan ke Data Penumpang →</button>
+          <div style="text-align:center;font-size:.72rem;color:var(--gray);margin-top:10px">🔒 Data terenkripsi & aman
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= PASSENGER ======= -->
+  <div id="passenger-section" class="section">
+    <div class="section-inner">
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:1.5rem;align-items:start">
+        <div>
+          <div class="section-header">
+            <div class="section-label">✦ Penumpang</div>
+            <div class="section-title">Data Penumpang</div>
+          </div>
+          <div id="passenger-forms"></div>
+          <div class="passenger-form-card">
+            <div class="passenger-card-title">📧 Informasi Kontak</div>
+            <div class="form-grid-2">
+              <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input"
+                  id="contact-email" placeholder="email@contoh.com"></div>
+              <div class="form-group"><label class="form-label">No. WhatsApp / HP</label><input type="tel"
+                  class="form-input" id="contact-phone" placeholder="08xxxxxxxxxx"></div>
+            </div>
+            <div style="margin-top:1rem"><label
+                style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:.85rem"><input type="checkbox"
+                  checked style="accent-color:var(--maroon)">Kirim e-tiket ke email dan WhatsApp di atas</label></div>
+          </div>
+          <div class="passenger-form-card">
+            <div class="passenger-card-title">🎟️ Kode Promo</div>
+            <div style="display:flex;gap:8px"><input type="text" class="form-input" id="promo-code"
+                placeholder="Masukkan kode promo" style="flex:1"><button class="btn-action btn-action-primary"
+                onclick="applyPromo()" style="white-space:nowrap">Gunakan</button></div>
+            <div id="promo-msg" style="font-size:.8rem;margin-top:8px"></div>
+          </div>
+          <button class="btn-book" onclick="goToPayment()" style="margin-top:.5rem">Lanjutkan ke Pembayaran →</button>
+        </div>
+        <div class="booking-summary-panel" style="position:sticky;top:80px">
+          <div class="summary-title">📋 Ringkasan Pesanan</div>
+          <div class="summary-row"><span class="summary-label">Kereta</span><span class="summary-value"
+              id="ps-train">—</span></div>
+          <div class="summary-row"><span class="summary-label">Rute</span><span class="summary-value"
+              id="ps-route">—</span></div>
+          <div class="summary-row"><span class="summary-label">Tanggal</span><span class="summary-value"
+              id="ps-date">—</span></div>
+          <div class="summary-row"><span class="summary-label">Kursi</span><span class="summary-value"
+              id="ps-seats">—</span></div>
+          <hr class="summary-divider">
+          <div class="summary-row"><span class="summary-label">Harga Tiket</span><span class="summary-value"
+              id="ps-price">—</span></div>
+          <div class="summary-row"><span class="summary-label">Biaya Layanan</span><span class="summary-value">Rp
+              7.500</span></div>
+          <div class="summary-row" id="ps-discount-row" style="display:none"><span class="summary-label"
+              style="color:green">Diskon Promo</span><span class="summary-value" id="ps-discount"
+              style="color:green">—</span></div>
+          <div class="summary-total"><span>Total Bayar</span><span class="summary-total-amount" id="ps-total">—</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= PAYMENT ======= -->
+  <div id="payment-section" class="section">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-label">✦ Pembayaran</div>
+        <div class="section-title">Pilih Metode Pembayaran</div>
+      </div>
+      <div class="payment-grid">
+        <div class="payment-methods">
+          <div class="payment-method-group">
+            <div class="payment-group-label">Transfer Bank</div>
+            <div class="payment-option selected" onclick="selectPayment(this)">
+              <div class="payment-radio"></div>
+              <div class="payment-icon">BCA</div>
+              <div>
+                <div class="payment-name">BCA Virtual Account</div>
+                <div class="payment-desc">Bayar via ATM, m-Banking, atau internet banking BCA</div>
+              </div>
+            </div>
+            <div class="payment-option" onclick="selectPayment(this)">
+              <div class="payment-radio"></div>
+              <div class="payment-icon">BNI</div>
+              <div>
+                <div class="payment-name">BNI Virtual Account</div>
+                <div class="payment-desc">Tersedia 24 jam via ATM dan mobile banking BNI</div>
+              </div>
+            </div>
+            <div class="payment-option" onclick="selectPayment(this)">
+              <div class="payment-radio"></div>
+              <div class="payment-icon">MDR</div>
+              <div>
+                <div class="payment-name">Mandiri Virtual Account</div>
+                <div class="payment-desc">Bayar melalui ATM Mandiri atau Livin' by Mandiri</div>
+              </div>
+            </div>
+          </div>
+          <div class="payment-method-group">
+            <div class="payment-group-label">Dompet Digital</div>
+            <div class="payment-option" onclick="selectPayment(this)">
+              <div class="payment-radio"></div>
+              <div class="payment-icon">GPN</div>
+              <div>
+                <div class="payment-name">GoPay</div>
+                <div class="payment-desc">Bayar langsung dari aplikasi Gojek / GoPay</div>
+              </div>
+            </div>
+            <div class="payment-option" onclick="selectPayment(this)">
+              <div class="payment-radio"></div>
+              <div class="payment-icon">OVO</div>
+              <div>
+                <div class="payment-name">OVO</div>
+                <div class="payment-desc">Bayar dengan saldo OVO Anda</div>
+              </div>
+            </div>
+            <div class="payment-option" onclick="selectPayment(this)">
+              <div class="payment-radio"></div>
+              <div class="payment-icon">QRIS</div>
+              <div>
+                <div class="payment-name">QRIS</div>
+                <div class="payment-desc">Scan QR dengan aplikasi e-wallet manapun</div>
+              </div>
+            </div>
+          </div>
+          <div class="payment-method-group">
+            <div class="payment-group-label">Kartu Kredit / Debit</div>
+            <div class="payment-option" onclick="selectPayment(this)">
+              <div class="payment-radio"></div>
+              <div class="payment-icon">VISA</div>
+              <div>
+                <div class="payment-name">Visa / Mastercard</div>
+                <div class="payment-desc">Kartu kredit dan debit semua bank</div>
+              </div>
+            </div>
+          </div>
+          <div
+            style="background:var(--maroon-pale);border-radius:10px;padding:12px;font-size:.8rem;color:var(--maroon);display:flex;align-items:flex-start;gap:8px">
+            ⏰ <span>Selesaikan pembayaran dalam <strong id="countdown">15:00</strong>. Pesanan akan otomatis dibatalkan
+              jika melewati batas waktu.</span></div>
+          <button class="btn-book" onclick="processPayment()" style="margin-top:1.25rem">💳 Bayar Sekarang</button>
+        </div>
+        <div class="booking-summary-panel">
+          <div class="summary-title">📋 Detail Pembayaran</div>
+          <div class="summary-row"><span class="summary-label">No. Pesanan</span><span class="summary-value"
+              style="font-family:monospace;font-size:.85rem" id="pay-order-id">—</span></div>
+          <div class="summary-row"><span class="summary-label">Kereta</span><span class="summary-value"
+              id="pay-train">—</span></div>
+          <div class="summary-row"><span class="summary-label">Rute</span><span class="summary-value"
+              id="pay-route">—</span></div>
+          <div class="summary-row"><span class="summary-label">Tanggal</span><span class="summary-value"
+              id="pay-date">—</span></div>
+          <div class="summary-row"><span class="summary-label">Kursi</span><span class="summary-value"
+              id="pay-seats">—</span></div>
+          <div class="summary-row"><span class="summary-label">Penumpang</span><span class="summary-value"
+              id="pay-pax-name">—</span></div>
+          <hr class="summary-divider">
+          <div class="summary-row"><span class="summary-label">Harga Tiket</span><span class="summary-value"
+              id="pay-price">—</span></div>
+          <div class="summary-row"><span class="summary-label">Biaya Layanan</span><span class="summary-value">Rp
+              7.500</span></div>
+          <div class="summary-row" id="pay-disc-row" style="display:none"><span class="summary-label"
+              style="color:green">Diskon</span><span class="summary-value" id="pay-disc" style="color:green">—</span>
+          </div>
+          <div class="summary-total"><span>Total</span><span class="summary-total-amount" id="pay-total">—</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= TICKET ======= -->
+  <div id="ticket-section" class="section">
+    <div class="section-inner">
+      <div style="text-align:center;margin-bottom:2rem">
+        <div style="font-size:3rem;margin-bottom:.5rem">🎉</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--maroon)">Pemesanan
+          Berhasil!</div>
+        <div style="color:var(--gray);margin-top:6px">E-Tiket Anda telah dikirim ke email dan WhatsApp</div>
+      </div>
+      <div class="ticket-wrapper">
+        <div class="ticket">
+          <div class="ticket-header">
+            <div>
+              <div class="ticket-logo">KAI <span>Express</span></div>
+              <div style="color:rgba(255,255,255,.7);font-size:.75rem;margin-top:4px">PT Kereta Api Indonesia (Persero)
+              </div>
+            </div>
+            <div class="ticket-number">No. Pesanan<strong id="tk-order-id">KAI-20250407-XXXXX</strong></div>
+          </div>
+          <div class="ticket-route">
+            <div class="ticket-city">
+              <div class="ticket-city-name" id="tk-from-code">GMR</div>
+              <div class="ticket-city-full" id="tk-from-full">Gambir, Jakarta</div>
+              <div class="ticket-city-time" id="tk-depart-time">07:00</div>
+            </div>
+            <div class="ticket-route-mid"><span class="ticket-arrow">→</span>
+              <div class="ticket-duration" id="tk-duration">7j 05m</div>
+            </div>
+            <div class="ticket-city" style="text-align:right">
+              <div class="ticket-city-name" id="tk-to-code">YK</div>
+              <div class="ticket-city-full" id="tk-to-full">Yogyakarta</div>
+              <div class="ticket-city-time" id="tk-arrive-time">14:05</div>
+            </div>
+          </div>
+          <div class="ticket-body">
+            <div class="ticket-info-grid">
+              <div>
+                <div class="ticket-info-label">Tanggal</div>
+                <div class="ticket-info-value" id="tk-date">—</div>
+              </div>
+              <div>
+                <div class="ticket-info-label">Nama Kereta</div>
+                <div class="ticket-info-value" id="tk-train-name">—</div>
+              </div>
+              <div>
+                <div class="ticket-info-label">No. Kereta</div>
+                <div class="ticket-info-value" id="tk-train-num">—</div>
+              </div>
+              <div>
+                <div class="ticket-info-label">Kelas</div>
+                <div class="ticket-info-value" id="tk-class">—</div>
+              </div>
+              <div>
+                <div class="ticket-info-label">Gerbong / Kursi</div>
+                <div class="ticket-info-value" id="tk-seat">—</div>
+              </div>
+              <div>
+                <div class="ticket-info-label">Penumpang</div>
+                <div class="ticket-info-value" id="tk-pax-name">—</div>
+              </div>
+            </div>
+            <div style="margin-bottom:1rem">
+              <div class="ticket-info-label">NIK / No. Identitas</div>
+              <div class="ticket-info-value" style="font-family:monospace" id="tk-nik">—</div>
+            </div>
+          </div>
+          <hr class="ticket-divider">
+          <div class="ticket-payment-section">
+            <div class="ticket-payment-title">RINCIAN PEMBAYARAN</div>
+            <div class="ticket-payment-row"><span id="tk-pay-desc">—</span><span id="tk-pay-base">—</span></div>
+            <div class="ticket-payment-row"><span>Biaya Layanan</span><span>Rp 7.500</span></div>
+            <div class="ticket-payment-row" id="tk-disc-row" style="display:none"><span style="color:green">Diskon
+                Promo</span><span id="tk-disc" style="color:green">—</span></div>
+            <div class="ticket-payment-total"><span>TOTAL DIBAYAR</span><span class="ticket-payment-total-amount"
+                id="tk-total">—</span></div>
+            <div style="font-size:.75rem;color:var(--gray);margin-top:6px">Metode: <span id="tk-payment-method">—</span>
+              • Dibayar: <span id="tk-paid-at">—</span></div>
+          </div>
+          <div class="ticket-footer">
+            <div>
+              <div class="ticket-barcode">||||| ||| ||||| || ||||</div>
+              <div style="font-size:.65rem;color:var(--gray);margin-top:4px;font-family:monospace" id="tk-barcode-num">—
+              </div>
+            </div>
+            <div class="ticket-status">
+              <div class="ticket-status-badge">✓ TERKONFIRMASI</div>
+              <div class="ticket-note">Hadir di stasiun min. 30 menit sebelum berangkat</div>
+            </div>
+            <div class="ticket-qr" id="qr-visual"></div>
+          </div>
+        </div>
+        <div class="ticket-actions">
+          <button class="btn-action btn-action-primary" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+          <button class="btn-action btn-action-secondary" onclick="downloadTicket()">⬇️ Unduh E-Tiket</button>
+          <button class="btn-action btn-action-secondary" onclick="showSection('home')">🏠 Kembali ke Beranda</button>
+        </div>
+        <div style="text-align:center;font-size:.75rem;color:var(--gray);margin-top:1rem;line-height:1.8">📧 E-Tiket
+          dikirim ke email Anda • 📱 WhatsApp: <span id="tk-contact-phone">—</span><br>Hubungi CS KAI: 121 atau
+          cs@kai.id jika ada kendala</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">KAI <span>Express</span></div>
+          <div class="footer-tagline">Platform pemesanan tiket kereta api resmi PT Kereta Api Indonesia. Melayani jutaan
+            penumpang di seluruh Pulau Jawa dan Sumatera setiap harinya.</div>
+          <div style="margin-top:1rem;display:flex;gap:12px"><span
+              style="font-size:1.3rem;cursor:pointer">📱</span><span
+              style="font-size:1.3rem;cursor:pointer">📘</span><span
+              style="font-size:1.3rem;cursor:pointer">📸</span><span style="font-size:1.3rem;cursor:pointer">🐦</span>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Pembelian</div>
+          <ul class="footer-links">
+            <li><a onclick="navClick('home')">Cari Tiket</a></li>
+            <li><a onclick="navClick('promo-page')">Tiket Promo</a></li>
+            <li><a onclick="navClick('jadwal')">Cek Jadwal</a></li>
+            <li><a onclick="navClick('cek-pesanan')">Cek Pesanan</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Layanan</div>
+          <ul class="footer-links">
+            <li><a onclick="notify('Fitur Reschedule segera hadir!')">Reschedule</a></li>
+            <li><a onclick="notify('Fitur Refund segera hadir!')">Refund</a></li>
+            <li><a onclick="navClick('cek-pesanan')">Status Booking</a></li>
+            <li><a>KAI Loyalty</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Bantuan</div>
+          <ul class="footer-links">
+            <li><a onclick="navClick('bantuan')">Pusat Bantuan</a></li>
+            <li><a onclick="navClick('bantuan')">Hubungi Kami</a></li>
+            <li><a href="#">Syarat & Ketentuan</a></li>
+            <li><a href="#">Kebijakan Privasi</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2025 KAI Express. Hak cipta dilindungi undang-undang.</div>
+        <div style="display:flex;gap:12px;align-items:center"><span>🔒 SSL Secured</span><span>🏛️ BUMN Indonesia</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="notif" id="notif">✓ <span id="notif-msg">Berhasil!</span></div>
+
+  <script src="script.js"></script>
+  </script>
+</body>
+
+</html>

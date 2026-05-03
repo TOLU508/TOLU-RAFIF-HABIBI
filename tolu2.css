@@ -1,0 +1,3317 @@
+/* ============================================================
+   VARIABEL WARNA & SHADOW (CSS Custom Properties)
+   Ubah nilai di sini untuk mengganti tema warna seluruh website
+   ============================================================ */
+:root {
+    --maroon: #800020;
+    /* Warna merah maroon utama */
+    --maroon-dark: #5a0016;
+    /* Maroon lebih gelap (untuk hover/gradient) */
+    --maroon-light: #a0002a;
+    /* Maroon lebih terang (untuk gradient) */
+    --maroon-pale: #fdf0f2;
+    /* Maroon sangat pucat (untuk background halus) */
+    --gold: #c9a84c;
+    /* Warna emas (aksen) */
+    --white: #ffffff;
+    /* Putih murni */
+    --off-white: #faf8f6;
+    /* Putih agak krem (background body) */
+    --gray-light: #f4f1ef;
+    /* Abu-abu terang (background card/border) */
+    --gray: #9e8e8e;
+    /* Abu-abu sedang (teks sekunder) */
+    --gray-dark: #4a3f3f;
+    /* Abu-abu gelap (teks) */
+    --text: #2d1f1f;
+    /* Warna teks utama (hampir hitam) */
+    --shadow: 0 8px 32px rgba(128, 0, 32, .10);
+    /* Bayangan kecil (card biasa) */
+    --shadow-lg: 0 20px 60px rgba(128, 0, 32, .15)
+        /* Bayangan besar (modal/hero) */
+}
+
+/* ============================================================
+   RESET CSS - Menghapus margin & padding bawaan browser
+   ============================================================ */
+* {
+    margin: 0;
+    /* Hapus margin default semua elemen */
+    padding: 0;
+    /* Hapus padding default semua elemen */
+    box-sizing: border-box
+        /* Padding & border dihitung di dalam lebar elemen */
+}
+
+/* ============================================================
+   BODY - Pengaturan dasar seluruh halaman
+   ============================================================ */
+body {
+    font-family: 'DM Sans', sans-serif;
+    /* Font utama seluruh halaman */
+    background: var(--off-white);
+    /* Warna background halaman */
+    color: var(--text);
+    /* Warna teks default */
+    min-height: 100vh
+        /* Tinggi minimal = tinggi layar penuh */
+}
+
+/* ============================================================
+   HEADER - Navigasi bar atas (sticky/menempel saat scroll)
+   ============================================================ */
+header {
+    background: linear-gradient(135deg, var(--maroon-dark) 0%, var(--maroon) 60%, var(--maroon-light) 100%);
+    /* Gradient maroon kiri-kanan */
+    padding: 0 2rem;
+    /* Jarak kiri-kanan dalam header */
+    position: sticky;
+    /* Menempel di atas saat halaman di-scroll */
+    top: 0;
+    /* Posisi tempel di bagian paling atas */
+    z-index: 1000;
+    /* Pastikan header selalu di atas elemen lain */
+    box-shadow: 0 4px 24px rgba(128, 0, 32, .4)
+        /* Bayangan bawah header */
+}
+
+/* Wadah dalam header untuk memusatkan konten */
+.header-inner {
+    max-width: 1200px;
+    /* Lebar maksimum konten */
+    margin: 0 auto;
+    /* Pusatkan secara horizontal */
+    display: flex;
+    /* Susun anak elemen secara horizontal */
+    align-items: center;
+    /* Rata tengah secara vertikal */
+    justify-content: space-between;
+    /* Sebar elemen ke kiri & kanan */
+    height: 68px
+        /* Tinggi header */
+}
+
+/* ============================================================
+   LOGO - Area logo di header kiri
+   ============================================================ */
+.logo {
+    display: flex;
+    /* Susun ikon dan teks logo secara horizontal */
+    align-items: center;
+    /* Rata tengah vertikal */
+    gap: 12px;
+    /* Jarak antara ikon dan teks logo */
+    text-decoration: none;
+    /* Hilangkan garis bawah jika logo adalah link */
+    cursor: pointer
+        /* Kursor berubah menjadi pointer saat hover */
+}
+
+/* Kotak ikon di logo */
+.logo-icon {
+    width: 44px;
+    /* Lebar kotak ikon */
+    height: 44px;
+    /* Tinggi kotak ikon */
+    background: var(--white);
+    /* Background putih */
+    border-radius: 10px;
+    /* Sudut membulat */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px
+        /* Ukuran emoji/ikon di dalam kotak */
+}
+
+/* Teks nama brand di logo */
+.logo-text {
+    font-family: 'Playfair Display', serif;
+    /* Font serif untuk brand */
+    font-size: 1.5rem;
+    /* Ukuran teks logo */
+    font-weight: 900;
+    /* Tebal maksimum */
+    color: var(--white);
+    /* Warna putih */
+    letter-spacing: .5px
+        /* Jarak antar huruf */
+}
+
+/* Bagian teks logo yang berwarna emas (biasanya nama produk) */
+.logo-text span {
+    color: var(--gold)
+        /* Ubah warna ke emas untuk aksen */
+}
+
+/* ============================================================
+   NAVIGASI - Menu link horizontal di header
+   ============================================================ */
+nav {
+    display: flex;
+    /* Susun link navigasi secara horizontal */
+    gap: 4px
+        /* Jarak antar link navigasi */
+}
+
+/* Setiap link di navigasi */
+nav a {
+    color: rgba(255, 255, 255, .85);
+    /* Warna teks putih semi-transparan */
+    text-decoration: none;
+    /* Tanpa garis bawah */
+    padding: 8px 14px;
+    /* Jarak dalam tombol link */
+    border-radius: 8px;
+    /* Sudut membulat */
+    font-size: .875rem;
+    /* Ukuran font */
+    font-weight: 500;
+    /* Ketebalan font sedang */
+    transition: all .2s;
+    /* Animasi halus saat hover */
+    cursor: pointer
+}
+
+/* Efek saat link navigasi di-hover */
+nav a:hover {
+    background: rgba(255, 255, 255, .15);
+    /* Background putih transparan */
+    color: #fff
+        /* Teks jadi putih penuh */
+}
+
+/* Link navigasi yang sedang aktif/dikunjungi */
+nav a.active {
+    background: rgba(255, 255, 255, .2);
+    /* Background lebih terang */
+    color: #fff
+}
+
+/* ============================================================
+   TOMBOL AUTH DI HEADER (Login / Register)
+   ============================================================ */
+.header-auth {
+    display: flex;
+    /* Susun tombol secara horizontal */
+    align-items: center;
+    gap: 8px
+        /* Jarak antar tombol */
+}
+
+/* Tombol utama di header (misal: "Masuk") */
+.btn-header {
+    background: var(--white);
+    /* Background putih */
+    color: var(--maroon);
+    /* Teks berwarna maroon */
+    border: none;
+    padding: 9px 20px;
+    /* Ukuran padding tombol */
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: .875rem;
+    cursor: pointer;
+    transition: all .2s;
+    font-family: 'DM Sans', sans-serif
+}
+
+/* Efek hover tombol header */
+.btn-header:hover {
+    background: var(--gold);
+    /* Background berubah ke emas saat hover */
+    color: #fff
+}
+
+/* Tombol outline (transparan) di header */
+.btn-header-outline {
+    background: transparent;
+    /* Tidak ada background */
+    color: rgba(255, 255, 255, .9);
+    /* Teks putih */
+    border: 1.5px solid rgba(255, 255, 255, .5);
+    /* Border putih semi-transparan */
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: .875rem;
+    cursor: pointer;
+    transition: all .2s;
+    font-family: 'DM Sans', sans-serif
+}
+
+/* Efek hover tombol outline */
+.btn-header-outline:hover {
+    background: rgba(255, 255, 255, .15);
+    /* Background muncul saat hover */
+    border-color: #fff;
+    /* Border jadi putih penuh */
+    color: #fff
+}
+
+/* ============================================================
+   USER PILL - Tampilan profil pengguna saat sudah login
+   ============================================================ */
+.user-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, .15);
+    /* Background transparan */
+    border: 1px solid rgba(255, 255, 255, .3);
+    padding: 6px 14px 6px 6px;
+    /* Padding kiri lebih kecil untuk avatar */
+    border-radius: 100px;
+    /* Berbentuk pill/oval */
+    cursor: pointer;
+    transition: all .2s;
+    position: relative
+        /* Untuk posisi dropdown di bawahnya */
+}
+
+/* Efek hover user pill */
+.user-pill:hover {
+    background: rgba(255, 255, 255, .25)
+}
+
+/* Avatar/foto profil pengguna (lingkaran) */
+.user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    /* Bentuk lingkaran penuh */
+    background: var(--gold);
+    /* Background emas */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: .85rem;
+    color: var(--maroon-dark);
+    /* Inisial teks berwarna maroon */
+    flex-shrink: 0
+        /* Jangan menyusut jika ruang sempit */
+}
+
+/* Nama pengguna di samping avatar */
+.user-name {
+    font-size: .875rem;
+    font-weight: 600;
+    color: #fff;
+    max-width: 120px;
+    /* Batas lebar teks nama */
+    overflow: hidden;
+    /* Sembunyikan teks yang melebihi lebar */
+    text-overflow: ellipsis;
+    /* Tambahkan "..." di akhir teks yang kepotong */
+    white-space: nowrap
+        /* Jangan wrap teks ke baris baru */
+}
+
+/* ============================================================
+   DROPDOWN MENU - Menu yang muncul saat klik user pill
+   ============================================================ */
+.user-dropdown {
+    position: absolute;
+    /* Posisi absolut relatif terhadap .user-pill */
+    top: calc(100% + 10px);
+    /* Tepat di bawah user pill + 10px jarak */
+    right: 0;
+    /* Rata kanan */
+    background: var(--white);
+    border-radius: 14px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .18);
+    padding: 8px;
+    min-width: 200px;
+    display: none;
+    /* Tersembunyi secara default */
+    z-index: 1001;
+    border: 1px solid rgba(128, 0, 32, .1);
+    animation: dropIn .2s ease
+        /* Animasi muncul dari atas */
+}
+
+/* Animasi dropdown turun dari atas */
+@keyframes dropIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px)
+            /* Mulai dari atas */
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0)
+            /* Turun ke posisi normal */
+    }
+}
+
+/* Tampilkan dropdown saat .user-pill memiliki class .open */
+.user-pill.open .user-dropdown {
+    display: block
+}
+
+/* Header informasi di dalam dropdown */
+.dropdown-header {
+    padding: 10px 12px 12px;
+    border-bottom: 1px solid var(--gray-light);
+    /* Garis pemisah bawah */
+    margin-bottom: 6px
+}
+
+/* Nama pengguna di dalam dropdown */
+.dropdown-header .d-name {
+    font-weight: 700;
+    font-size: .9rem;
+    color: var(--text)
+}
+
+/* Email pengguna di dalam dropdown */
+.dropdown-header .d-email {
+    font-size: .75rem;
+    color: var(--gray);
+    margin-top: 2px
+}
+
+/* Setiap item menu dalam dropdown */
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: .85rem;
+    color: var(--text);
+    cursor: pointer;
+    transition: background .15s;
+    font-family: 'DM Sans', sans-serif;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left
+}
+
+/* Hover pada item dropdown */
+.dropdown-item:hover {
+    background: var(--gray-light)
+}
+
+/* Item berbahaya (misal: Logout) - berwarna merah */
+.dropdown-item.danger {
+    color: #c0392b
+}
+
+/* Hover pada item berbahaya */
+.dropdown-item.danger:hover {
+    background: #fef0ee
+}
+
+/* ============================================================
+   MODAL OVERLAY - Layer gelap di belakang modal/popup
+   ============================================================ */
+.modal-overlay {
+    position: fixed;
+    /* Menempel di layar, tidak ikut scroll */
+    inset: 0;
+    /* Menutupi seluruh layar (top, right, bottom, left = 0) */
+    background: rgba(45, 31, 31, .6);
+    /* Background gelap semi-transparan */
+    backdrop-filter: blur(6px);
+    /* Blur konten di belakang overlay */
+    z-index: 9000;
+    /* Di atas semua elemen */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    opacity: 0;
+    /* Awalnya tidak terlihat */
+    pointer-events: none;
+    /* Tidak bisa diklik saat tidak aktif */
+    transition: opacity .3s
+}
+
+/* Overlay aktif: terlihat dan bisa diklik */
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: all
+}
+
+/* ============================================================
+   MODAL - Kotak dialog/popup
+   ============================================================ */
+.modal {
+    background: var(--white);
+    border-radius: 24px;
+    width: 100%;
+    max-width: 460px;
+    /* Lebar maksimum modal */
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(128, 0, 32, .35);
+    transform: translateY(30px) scale(.96);
+    /* Posisi awal: sedikit ke bawah dan kecil */
+    transition: transform .35s cubic-bezier(.34, 1.2, .64, 1), opacity .3s;
+    opacity: 0;
+    position: relative
+}
+
+/* Modal tampil penuh saat overlay aktif */
+.modal-overlay.active .modal {
+    transform: translateY(0) scale(1);
+    /* Naik ke posisi normal dan ukuran penuh */
+    opacity: 1
+}
+
+/* Strip/header berwarna di bagian atas modal */
+.modal-header-strip {
+    background: linear-gradient(135deg, var(--maroon-dark) 0%, var(--maroon) 60%, var(--maroon-light) 100%);
+    padding: 2rem 2rem 1.5rem;
+    position: relative;
+    overflow: hidden
+}
+
+/* Dekorasi emoji 🚂 di sudut header modal */
+.modal-header-strip::before {
+    content: '🚂';
+    position: absolute;
+    right: -5px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 5rem;
+    opacity: .07
+        /* Sangat transparan, hanya sebagai hiasan */
+}
+
+/* Nama brand di dalam header modal */
+.modal-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: .25rem
+}
+
+/* Aksen emas pada nama brand */
+.modal-brand span {
+    color: var(--gold)
+}
+
+/* Teks subtitle di bawah nama brand dalam modal */
+.modal-subtitle {
+    font-size: .8rem;
+    color: rgba(255, 255, 255, .7)
+}
+
+/* Tombol X untuk menutup modal */
+.modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .2);
+    border: none;
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .2s
+}
+
+/* Hover tombol close */
+.modal-close:hover {
+    background: rgba(255, 255, 255, .35)
+}
+
+/* Tab Login / Register di dalam modal */
+.modal-tabs {
+    display: flex;
+    background: var(--gray-light);
+    margin: 1.5rem 1.5rem 0;
+    border-radius: 12px;
+    padding: 4px
+}
+
+/* Setiap tab (Login / Daftar) */
+.modal-tab {
+    flex: 1;
+    /* Setiap tab mengambil ruang yang sama */
+    padding: 9px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .875rem;
+    font-weight: 600;
+    color: var(--gray);
+    cursor: pointer;
+    transition: all .2s
+}
+
+/* Tab yang sedang aktif */
+.modal-tab.active {
+    background: var(--white);
+    /* Tab aktif jadi putih */
+    color: var(--maroon);
+    /* Teks menjadi maroon */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .08)
+}
+
+/* Area isi/konten di dalam modal */
+.modal-body {
+    padding: 1.5rem
+}
+
+/* Panel konten form (Login atau Register) - tersembunyi secara default */
+.modal-panel {
+    display: none
+}
+
+/* Panel yang sedang aktif/ditampilkan */
+.modal-panel.active {
+    display: block;
+    animation: panelIn .25s ease
+        /* Animasi geser dari kanan */
+}
+
+/* Animasi panel muncul dari kanan */
+@keyframes panelIn {
+    from {
+        opacity: 0;
+        transform: translateX(10px)
+            /* Mulai dari kanan */
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0)
+    }
+}
+
+/* ============================================================
+   FORM DALAM MODAL (mform = modal form)
+   ============================================================ */
+
+/* Grup form (label + input) */
+.mform-group {
+    margin-bottom: 1.1rem
+        /* Jarak bawah antar grup form */
+}
+
+/* Label form */
+.mform-label {
+    display: block;
+    font-size: .72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    /* Huruf kapital semua */
+    letter-spacing: .8px;
+    color: var(--maroon);
+    margin-bottom: 6px
+}
+
+/* Pembungkus input (untuk posisi ikon di dalam input) */
+.mform-input-wrap {
+    position: relative
+        /* Agar ikon bisa diposisikan absolut di dalam */
+}
+
+/* Input field dalam modal */
+.mform-input {
+    width: 100%;
+    border: 1.5px solid #e8dede;
+    border-radius: 10px;
+    padding: 11px 14px 11px 42px;
+    /* Padding kiri besar untuk ruang ikon */
+    font-size: .9rem;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    transition: border-color .2s, box-shadow .2s;
+    outline: none
+}
+
+/* Input saat diklik/fokus */
+.mform-input:focus {
+    border-color: var(--maroon);
+    box-shadow: 0 0 0 3px rgba(128, 0, 32, .08)
+        /* Efek glow maroon halus */
+}
+
+/* Input dengan state error (validasi gagal) */
+.mform-input.error {
+    border-color: #e74c3c
+        /* Border merah */
+}
+
+/* Input dengan state sukses (validasi berhasil) */
+.mform-input.success {
+    border-color: #27ae60
+        /* Border hijau */
+}
+
+/* Ikon di sisi kiri dalam input */
+.mform-icon {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    /* Pusatkan secara vertikal */
+    font-size: 1rem;
+    pointer-events: none
+        /* Ikon tidak bisa diklik */
+}
+
+/* Tombol tampilkan/sembunyikan password */
+.mform-input-wrap .toggle-pw {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: .85rem;
+    color: var(--gray);
+    padding: 0;
+    transition: color .15s
+}
+
+/* Hover tombol toggle password */
+.mform-input-wrap .toggle-pw:hover {
+    color: var(--maroon)
+}
+
+/* Pesan error di bawah input (tersembunyi default) */
+.mform-error {
+    font-size: .73rem;
+    color: #e74c3c;
+    /* Teks merah untuk error */
+    margin-top: 5px;
+    display: none
+}
+
+/* Tampilkan pesan error */
+.mform-error.show {
+    display: block
+}
+
+/* Grid dua kolom untuk nama depan & belakang */
+.name-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    /* Dua kolom sama lebar */
+    gap: 10px
+}
+
+/* ============================================================
+   INDIKATOR KEKUATAN PASSWORD
+   ============================================================ */
+
+/* Container indikator (tersembunyi default) */
+.pw-strength {
+    margin-top: 7px;
+    display: none
+}
+
+/* Tampilkan indikator kekuatan password */
+.pw-strength.show {
+    display: block
+}
+
+/* Baris bar-bar kekuatan password */
+.pw-bars {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 4px
+}
+
+/* Satu bar kekuatan password */
+.pw-bar {
+    height: 4px;
+    flex: 1;
+    border-radius: 2px;
+    background: #e0d0d0;
+    /* Warna default (abu) */
+    transition: background .3s
+}
+
+/* Bar warna merah = password lemah */
+.pw-bar.weak {
+    background: #e74c3c
+}
+
+/* Bar warna kuning = password sedang */
+.pw-bar.fair {
+    background: #f39c12
+}
+
+/* Bar warna hijau = password kuat */
+.pw-bar.good {
+    background: #27ae60
+}
+
+/* Teks label kekuatan password */
+.pw-label {
+    font-size: .7rem;
+    color: var(--gray)
+}
+
+/* ============================================================
+   CHECKBOX SYARAT & KETENTUAN DI FORM
+   ============================================================ */
+.mform-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: .82rem;
+    color: var(--gray-dark);
+    cursor: pointer;
+    margin-bottom: 1rem
+}
+
+/* Checkbox di dalam form */
+.mform-check input[type=checkbox] {
+    accent-color: var(--maroon);
+    /* Warna centang mengikuti maroon */
+    width: 15px;
+    height: 15px;
+    margin-top: 2px;
+    flex-shrink: 0
+}
+
+/* Link di dalam teks checkbox (misal: "Syarat & Ketentuan") */
+.mform-check a {
+    color: var(--maroon);
+    text-decoration: none;
+    font-weight: 600
+}
+
+/* ============================================================
+   TOMBOL SUBMIT DI MODAL
+   ============================================================ */
+.btn-modal-submit {
+    width: 100%;
+    padding: 13px;
+    background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-light) 100%);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: .95rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all .2s;
+    box-shadow: 0 4px 16px rgba(128, 0, 32, .3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px
+}
+
+/* Hover tombol submit */
+.btn-modal-submit:hover {
+    transform: translateY(-1px);
+    /* Naik sedikit saat hover */
+    box-shadow: 0 8px 24px rgba(128, 0, 32, .4)
+}
+
+/* Tombol submit saat dinonaktifkan (sedang loading) */
+.btn-modal-submit:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none
+}
+
+/* Spinner loading di dalam tombol submit */
+.btn-modal-submit .spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, .4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+    /* Animasi berputar */
+    display: none
+}
+
+/* Animasi berputar (untuk spinner loading) */
+@keyframes spin {
+    to {
+        transform: rotate(360deg)
+    }
+}
+
+/* ============================================================
+   DIVIDER "ATAU" DI TENGAH FORM
+   ============================================================ */
+.modal-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 1.2rem 0;
+    color: var(--gray);
+    font-size: .75rem
+}
+
+/* Garis kiri dan kanan teks "atau" */
+.modal-divider::before,
+.modal-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #e8dede
+        /* Warna garis pembagi */
+}
+
+/* ============================================================
+   TOMBOL LOGIN SOSIAL (Google, dll)
+   ============================================================ */
+
+/* Container tombol-tombol sosial */
+.social-btns {
+    display: flex;
+    gap: 8px
+}
+
+/* Tombol login dengan akun sosial */
+.btn-social {
+    flex: 1;
+    /* Setiap tombol mengambil ruang yang sama */
+    padding: 10px;
+    border: 1.5px solid #e8dede;
+    border-radius: 10px;
+    background: var(--white);
+    font-size: .82rem;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all .2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px
+}
+
+/* Hover tombol sosial */
+.btn-social:hover {
+    border-color: var(--maroon);
+    background: var(--maroon-pale)
+}
+
+/* ============================================================
+   LINK LUPA PASSWORD
+   ============================================================ */
+.forgot-link {
+    text-align: right;
+    margin-top: -6px;
+    margin-bottom: 1rem
+}
+
+/* Link "Lupa Password?" */
+.forgot-link a {
+    font-size: .78rem;
+    color: var(--maroon);
+    text-decoration: none;
+    font-weight: 500;
+    cursor: pointer
+}
+
+/* Hover link lupa password */
+.forgot-link a:hover {
+    text-decoration: underline
+}
+
+/* ============================================================
+   PESAN SUKSES DALAM MODAL
+   ============================================================ */
+
+/* Container pesan sukses (tersembunyi default) */
+.modal-success {
+    text-align: center;
+    padding: 1rem 0;
+    display: none
+}
+
+/* Ikon sukses besar */
+.modal-success .success-icon {
+    font-size: 3.5rem;
+    margin-bottom: .75rem;
+    animation: popIn .5s cubic-bezier(.34, 1.56, .64, 1)
+        /* Animasi muncul */
+}
+
+/* Animasi pop/muncul untuk ikon sukses */
+@keyframes popIn {
+    from {
+        transform: scale(0)
+            /* Mulai dari ukuran 0 */
+    }
+
+    to {
+        transform: scale(1)
+            /* Kembali ke ukuran normal */
+    }
+}
+
+/* Judul dalam pesan sukses */
+.modal-success h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px
+}
+
+/* Deskripsi dalam pesan sukses */
+.modal-success p {
+    font-size: .85rem;
+    color: var(--gray)
+}
+
+/* ============================================================
+   PANEL LUPA PASSWORD
+   ============================================================ */
+
+/* Panel form lupa password (tersembunyi default) */
+.forgot-panel {
+    display: none
+}
+
+/* Panel lupa password saat aktif */
+.forgot-panel.active {
+    display: block;
+    animation: panelIn .25s ease
+}
+
+/* Tombol kembali (← Kembali) */
+.back-btn {
+    background: none;
+    border: none;
+    color: var(--maroon);
+    font-size: .82rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+    font-family: 'DM Sans', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 1rem
+}
+
+/* Hover tombol kembali */
+.back-btn:hover {
+    text-decoration: underline
+}
+
+/* Kotak pesan informasi berwarna biru muda */
+.alert-info {
+    background: #e8f4fd;
+    border: 1px solid #b8d4f0;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: .8rem;
+    color: #1a4a7a;
+    /* Teks biru gelap */
+    margin-bottom: 1rem;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start
+}
+
+/* ============================================================
+   VARIAN MODAL - Ukuran besar dan ukuran halaman penuh
+   ============================================================ */
+
+/* Modal berukuran besar (misal: daftar penumpang) */
+.big-modal {
+    max-width: 780px;
+    max-height: 90vh;
+    /* Maksimum 90% tinggi layar */
+    overflow-y: auto
+        /* Scroll vertikal jika konten panjang */
+}
+
+/* Modal berukuran halaman (modal besar sekali) */
+.page-modal {
+    max-width: 900px;
+    max-height: 92vh;
+    overflow-y: auto
+}
+
+/* ============================================================
+   HERO SECTION - Banner utama di halaman beranda
+   ============================================================ */
+.hero {
+    background: linear-gradient(160deg, var(--maroon-dark) 0%, var(--maroon) 50%, #c0002a 100%);
+    padding: 3rem 2rem 0;
+    position: relative;
+    overflow: hidden
+}
+
+/* Pola dekoratif di background hero (SVG pattern) */
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/G%3E%3C/svg%3E")
+        /* SVG pola plus (+) transparan sebagai hiasan */
+}
+
+/* Konten dalam hero (dibatasi lebar dan dipusatkan) */
+.hero-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative
+}
+
+/* Badge/pill kecil di atas judul hero */
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, .15);
+    border: 1px solid rgba(255, 255, 255, .25);
+    padding: 6px 16px;
+    border-radius: 100px;
+    /* Berbentuk pill */
+    color: rgba(255, 255, 255, .9);
+    font-size: .8rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    backdrop-filter: blur(8px)
+        /* Blur area di belakang badge */
+}
+
+/* Judul utama hero */
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    /* Responsif: min 2rem, maks 3.5rem */
+    color: var(--white);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: .75rem
+}
+
+/* Teks miring berwarna emas di dalam judul hero */
+.hero h1 em {
+    color: var(--gold);
+    font-style: italic
+}
+
+/* Paragraf deskripsi di bawah judul hero */
+.hero p {
+    color: rgba(255, 255, 255, .75);
+    font-size: 1rem;
+    margin-bottom: 2rem
+}
+
+/* ============================================================
+   BOOKING CARD - Form pencarian tiket di hero section
+   ============================================================ */
+.booking-card {
+    background: var(--white);
+    border-radius: 20px 20px 0 0;
+    /* Sudut atas membulat, bawah tidak */
+    padding: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    box-shadow: var(--shadow-lg);
+    position: relative
+}
+
+/* Tab "Sekali Jalan" / "Pulang Pergi" */
+.trip-tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--gray-light);
+    padding: 4px;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    width: fit-content
+        /* Lebar mengikuti konten */
+}
+
+/* Setiap tab jenis perjalanan */
+.trip-tab {
+    padding: 8px 20px;
+    border-radius: 9px;
+    border: none;
+    background: transparent;
+    font-size: .875rem;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--gray);
+    transition: all .2s;
+    font-family: 'DM Sans', sans-serif
+}
+
+/* Tab yang aktif */
+.trip-tab.active {
+    background: var(--white);
+    color: var(--maroon);
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .08)
+}
+
+/* Grid baris form (Asal, Tujuan, Tanggal, Penumpang, Cari) */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr 1fr 1fr auto;
+    /* 6 kolom dengan ukuran berbeda */
+    gap: 12px;
+    align-items: end;
+    margin-bottom: 1rem
+}
+
+/* Grup label + input dalam form */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    /* Susun vertikal (label di atas, input di bawah) */
+    gap: 6px
+}
+
+/* Label dalam form pencarian */
+.form-label {
+    font-size: .75rem;
+    font-weight: 600;
+    color: var(--maroon);
+    text-transform: uppercase;
+    letter-spacing: .8px
+}
+
+/* Input dan select dalam form pencarian */
+.form-input,
+.form-select {
+    border: 1.5px solid #e8dede;
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: .9rem;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    transition: border-color .2s;
+    outline: none
+}
+
+/* Fokus pada input/select */
+.form-input:focus,
+.form-select:focus {
+    border-color: var(--maroon);
+    box-shadow: 0 0 0 3px rgba(128, 0, 32, .08)
+}
+
+/* Warna placeholder input */
+.form-input::placeholder {
+    color: #c0a0a0
+}
+
+/* Tombol swap (tukar asal-tujuan) - berbentuk lingkaran */
+.swap-btn {
+    width: 40px;
+    height: 40px;
+    background: var(--maroon-pale);
+    border: 2px solid var(--maroon);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.1rem;
+    color: var(--maroon);
+    transition: all .3s;
+    flex-shrink: 0;
+    margin-bottom: 2px
+}
+
+/* Hover tombol swap (berputar 180 derajat) */
+.swap-btn:hover {
+    background: var(--maroon);
+    color: #fff;
+    transform: rotate(180deg)
+        /* Ikon berputar saat hover */
+}
+
+/* ============================================================
+   PILIHAN JUMLAH PENUMPANG (+ / -)
+   ============================================================ */
+
+/* Container input penumpang */
+.passenger-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1.5px solid #e8dede;
+    border-radius: 10px;
+    padding: 6px 10px
+}
+
+/* Tombol + dan - penumpang */
+.pax-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    border: 1.5px solid var(--maroon);
+    background: transparent;
+    color: var(--maroon);
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .15s;
+    line-height: 1
+}
+
+/* Hover tombol +/- penumpang */
+.pax-btn:hover {
+    background: var(--maroon);
+    color: #fff
+}
+
+/* Angka jumlah penumpang */
+.pax-count {
+    font-weight: 600;
+    min-width: 24px;
+    /* Lebar minimum agar angka tidak loncat */
+    text-align: center;
+    font-size: .9rem
+}
+
+/* Tombol Cari Kereta */
+.search-btn {
+    background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-light) 100%);
+    color: var(--white);
+    border: none;
+    padding: 12px 32px;
+    border-radius: 10px;
+    font-size: .95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'DM Sans', sans-serif;
+    white-space: nowrap;
+    /* Teks tidak wrap ke baris baru */
+    box-shadow: 0 4px 16px rgba(128, 0, 32, .3)
+}
+
+/* Hover tombol cari */
+.search-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(128, 0, 32, .4)
+}
+
+/* ============================================================
+   SECTION - Pembungkus umum untuk setiap bagian halaman
+   ============================================================ */
+.section {
+    padding: 3rem 2rem
+        /* Jarak atas-bawah dan kiri-kanan section */
+}
+
+/* Konten dalam section (dibatasi lebar dan dipusatkan) */
+.section-inner {
+    max-width: 1200px;
+    margin: 0 auto
+}
+
+/* Area judul section */
+.section-header {
+    margin-bottom: 2rem
+}
+
+/* Label kecil di atas judul section */
+.section-label {
+    font-size: .75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--maroon);
+    margin-bottom: 6px
+}
+
+/* Judul utama section */
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text)
+}
+
+/* ============================================================
+   STEPS BAR - Bar langkah pemesanan (Pilih > Kursi > Bayar)
+   ============================================================ */
+.steps-bar {
+    background: var(--white);
+    padding: 1rem 2rem;
+    border-bottom: 1px solid var(--gray-light)
+}
+
+/* Container dalam steps bar */
+.steps-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center
+}
+
+/* Setiap langkah dalam steps bar */
+.step-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    /* Setiap langkah mengambil ruang yang sama */
+    position: relative
+}
+
+/* Garis penghubung antar langkah */
+.step-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 40px;
+    right: 0;
+    top: 50%;
+    height: 2px;
+    background: #e8dede
+        /* Warna garis default (abu) */
+}
+
+/* Garis menjadi maroon jika langkah sudah selesai atau aktif */
+.step-item.done::after,
+.step-item.active::after {
+    background: var(--maroon)
+}
+
+/* Bulatan nomor langkah */
+.step-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #e8dede;
+    /* Background abu untuk langkah belum aktif */
+    color: var(--gray);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+    transition: all .3s
+}
+
+/* Nomor langkah yang sudah selesai */
+.step-item.done .step-num {
+    background: var(--maroon);
+    color: #fff
+}
+
+/* Nomor langkah yang sedang aktif (dengan efek glow) */
+.step-item.active .step-num {
+    background: var(--maroon);
+    color: #fff;
+    box-shadow: 0 0 0 4px rgba(128, 0, 32, .15)
+}
+
+/* Teks label di bawah nomor langkah */
+.step-label {
+    font-size: .75rem;
+    font-weight: 600;
+    color: var(--gray);
+    white-space: nowrap
+}
+
+/* Label langkah aktif/selesai berwarna maroon */
+.step-item.active .step-label,
+.step-item.done .step-label {
+    color: var(--maroon)
+}
+
+/* ============================================================
+   SECTION HASIL PENCARIAN KERETA
+   ============================================================ */
+
+/* Section hasil pencarian (tersembunyi default) */
+#results-section {
+    display: none;
+    background: var(--gray-light)
+}
+
+/* Header dalam section hasil */
+.results-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem
+}
+
+/* Teks rute (misal: "Jakarta → Surabaya") */
+.results-route {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700
+}
+
+/* Info tambahan di bawah rute (tanggal, jumlah penumpang) */
+.results-meta {
+    color: var(--gray);
+    font-size: .875rem
+}
+
+/* Bar tombol sorting */
+.sort-bar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap
+}
+
+/* Label "Urutkan:" */
+.sort-label {
+    font-size: .8rem;
+    color: var(--gray)
+}
+
+/* Tombol pilihan sorting */
+.sort-btn {
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1.5px solid #ddd;
+    background: var(--white);
+    font-size: .8rem;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all .2s
+}
+
+/* Tombol sorting aktif atau di-hover */
+.sort-btn.active,
+.sort-btn:hover {
+    border-color: var(--maroon);
+    color: var(--maroon);
+    background: var(--maroon-pale)
+}
+
+/* ============================================================
+   KARTU KERETA - Setiap hasil kereta yang ditemukan
+   ============================================================ */
+.train-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    border: 1.5px solid transparent;
+    /* Border transparan (muncul saat hover) */
+    cursor: pointer;
+    transition: all .25s;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .05)
+}
+
+/* Kartu kereta saat di-hover atau dipilih */
+.train-card:hover,
+.train-card.selected {
+    border-color: var(--maroon);
+    box-shadow: 0 6px 24px rgba(128, 0, 32, .15);
+    transform: translateY(-1px)
+        /* Naik sedikit */
+}
+
+/* Grid dalam kartu kereta (badge, jadwal, durasi, kelas, harga, tombol) */
+.train-card-inner {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto auto;
+    gap: 1.5rem;
+    align-items: center
+}
+
+/* Badge nama kereta (kotak kiri) */
+.train-badge {
+    background: var(--maroon-pale);
+    border-radius: 10px;
+    padding: 10px 14px;
+    text-align: center;
+    min-width: 80px
+}
+
+/* Nama kereta */
+.train-name {
+    font-weight: 700;
+    font-size: .8rem;
+    color: var(--maroon)
+}
+
+/* Nomor kereta */
+.train-number {
+    font-size: .7rem;
+    color: var(--gray);
+    font-family: 'DM Mono', monospace
+        /* Font monospace untuk kode */
+}
+
+/* Container jam berangkat dan tiba */
+.train-time {
+    display: flex;
+    align-items: center;
+    gap: 1rem
+}
+
+/* Block satu waktu (berangkat atau tiba) */
+.time-block {
+    text-align: center
+}
+
+/* Jam besar (misal: "07:00") */
+.time-big {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--text)
+}
+
+/* Nama stasiun di bawah jam */
+.time-station {
+    font-size: .75rem;
+    color: var(--gray);
+    font-weight: 500
+}
+
+/* Block durasi perjalanan di tengah */
+.duration-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 100px
+}
+
+/* Garis durasi dengan gradient maroon-emas */
+.duration-line {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, var(--maroon), var(--gold), var(--maroon));
+    position: relative
+}
+
+/* Titik bulat di kiri dan kanan garis durasi */
+.duration-line::before,
+.duration-line::after {
+    content: '●';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 8px;
+    color: var(--maroon)
+}
+
+/* Titik kiri */
+.duration-line::before {
+    left: 0
+}
+
+/* Titik kanan */
+.duration-line::after {
+    right: 0
+}
+
+/* Teks durasi (misal: "8j 30m") */
+.duration-text {
+    font-size: .7rem;
+    color: var(--gray);
+    font-weight: 500
+}
+
+/* Container badge-badge kelas kereta */
+.train-class-badges {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap
+}
+
+/* Badge kelas kereta */
+.class-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: .72rem;
+    font-weight: 600;
+    border: 1.5px solid
+}
+
+/* Badge kelas eksekutif (emas) */
+.class-eksekutif {
+    border-color: #c9a84c;
+    color: #8b6914;
+    background: #fffbf0
+}
+
+/* Badge kelas bisnis (biru) */
+.class-bisnis {
+    border-color: #4a90d9;
+    color: #1a5a9e;
+    background: #f0f7ff
+}
+
+/* Badge kelas ekonomi (hijau) */
+.class-ekonomi {
+    border-color: #4caf50;
+    color: #2e7d32;
+    background: #f0fdf0
+}
+
+/* Block harga (kanan kartu) */
+.price-block {
+    text-align: right
+}
+
+/* Teks "Mulai dari" di atas harga */
+.price-from {
+    font-size: .7rem;
+    color: var(--gray)
+}
+
+/* Harga tiket kereta */
+.price-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--maroon)
+}
+
+/* Teks "/orang" di bawah harga */
+.price-per {
+    font-size: .7rem;
+    color: var(--gray)
+}
+
+/* Tombol "Pilih" di kartu kereta */
+.btn-select {
+    background: var(--maroon);
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: .85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s;
+    font-family: 'DM Sans', sans-serif;
+    white-space: nowrap
+}
+
+/* Hover tombol pilih */
+.btn-select:hover {
+    background: var(--maroon-dark)
+}
+
+/* ============================================================
+   SECTION PILIH KURSI
+   ============================================================ */
+
+/* Section pilih kursi (tersembunyi default) */
+#seat-section {
+    display: none;
+    background: var(--off-white)
+}
+
+/* Grid layout kursi: peta kursi kiri + panel ringkasan kanan */
+.seat-layout {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2rem;
+    align-items: start
+}
+
+/* Kartu pembungkus peta kursi */
+.seat-map-wrapper {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow)
+}
+
+/* Judul peta kursi */
+.seat-map-title {
+    font-weight: 600;
+    margin-bottom: 1rem;
+    font-size: .9rem;
+    color: var(--maroon)
+}
+
+/* Legend/keterangan warna kursi */
+.seat-legend {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap
+}
+
+/* Satu item legend */
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: .75rem;
+    color: var(--gray)
+}
+
+/* Kotak warna di legend */
+.legend-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    border: 2px solid
+}
+
+/* Legend: kursi tersedia */
+.legend-available {
+    border-color: #ccc;
+    background: var(--white)
+}
+
+/* Legend: kursi yang dipilih */
+.legend-selected {
+    border-color: var(--maroon);
+    background: var(--maroon)
+}
+
+/* Legend: kursi sudah diisi */
+.legend-taken {
+    border-color: #ddd;
+    background: #f0f0f0
+}
+
+/* Grid semua baris kursi (dengan scroll jika terlalu panjang) */
+.seat-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 360px;
+    overflow-y: auto;
+    /* Scroll vertikal */
+    padding-right: 4px
+}
+
+/* Satu baris kursi */
+.seat-row {
+    display: flex;
+    align-items: center;
+    gap: 4px
+}
+
+/* Nomor baris (misal: 1, 2, 3...) */
+.seat-row-num {
+    width: 24px;
+    text-align: center;
+    font-size: .65rem;
+    color: var(--gray);
+    font-family: 'DM Mono', monospace;
+    flex-shrink: 0
+}
+
+/* Jarak/gang antara kursi A-B dan C-D */
+.seat-gap {
+    width: 16px
+}
+
+/* Satu kursi */
+.seat {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    border: 2px solid #d0c0c0;
+    background: var(--white);
+    cursor: pointer;
+    font-size: .62rem;
+    font-weight: 600;
+    color: var(--gray);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .15s;
+    flex-shrink: 0
+}
+
+/* Hover kursi yang masih tersedia */
+.seat:hover:not(.taken) {
+    border-color: var(--maroon);
+    color: var(--maroon)
+}
+
+/* Kursi yang sudah dipilih */
+.seat.selected {
+    border-color: var(--maroon);
+    background: var(--maroon);
+    /* Background maroon = dipilih */
+    color: #fff
+}
+
+/* Kursi yang sudah terisi (tidak bisa dipilih) */
+.seat.taken {
+    border-color: #e0e0e0;
+    background: #f5f5f5;
+    color: #ccc;
+    cursor: not-allowed
+        /* Kursor berubah menjadi tanda larangan */
+}
+
+/* Kursi yang baru saja terisi (animasi perubahan) */
+.seat.just-taken {
+    border-color: #ff9800;
+    background: #fff3e0;
+    color: #e65100;
+    cursor: not-allowed;
+    animation: seatTaken .5s ease
+}
+
+/* Animasi kursi baru diisi */
+@keyframes seatTaken {
+    0% {
+        transform: scale(1.2);
+        /* Mulai besar */
+    }
+
+    100% {
+        transform: scale(1);
+        /* Kembali normal */
+    }
+}
+
+/* ============================================================
+   STATISTIK KURSI (kosong, terisi, kapasitas)
+   ============================================================ */
+.seat-stats {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap
+}
+
+/* Badge statistik kursi */
+.stat-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: .78rem;
+    font-weight: 600
+}
+
+/* Badge kursi kosong (hijau) */
+.stat-empty {
+    background: #f0fdf0;
+    color: #2e7d32;
+    border: 1px solid #4caf50
+}
+
+/* Badge kursi terisi (merah) */
+.stat-taken {
+    background: #fef0ee;
+    color: #c0392b;
+    border: 1px solid #e74c3c
+}
+
+/* Badge total kapasitas */
+.stat-capacity {
+    background: var(--gray-light);
+    color: var(--gray-dark);
+    border: 1px solid #ccc
+}
+
+/* ============================================================
+   BAR TINGKAT OKUPANSI KURSI
+   ============================================================ */
+.occupancy-bar-wrap {
+    margin-bottom: 1.25rem
+}
+
+/* Label di atas bar (kiri: "Terisi X%" | kanan: "X/Y kursi") */
+.occupancy-label {
+    font-size: .72rem;
+    color: var(--gray);
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between
+}
+
+/* Track/latar bar */
+.occupancy-bar {
+    height: 8px;
+    background: #f0ece8;
+    border-radius: 4px;
+    overflow: hidden
+}
+
+/* Isian bar (menunjukkan persentase terisi) */
+.occupancy-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width .5s ease;
+    background: linear-gradient(90deg, #27ae60, #f39c12, #e74c3c)
+        /* Hijau → Kuning → Merah */
+}
+
+/* ============================================================
+   PANEL RINGKASAN PEMESANAN (kanan layar, sticky)
+   ============================================================ */
+.booking-summary-panel {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    position: sticky;
+    /* Menempel saat scroll */
+    top: 80px
+        /* Jarak dari atas (di bawah header) */
+}
+
+/* Judul ringkasan */
+.summary-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    color: var(--text);
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--gray-light)
+}
+
+/* Baris label-nilai dalam ringkasan */
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: .85rem
+}
+
+/* Label (kiri) dalam ringkasan */
+.summary-label {
+    color: var(--gray)
+}
+
+/* Nilai (kanan) dalam ringkasan */
+.summary-value {
+    font-weight: 600;
+    color: var(--text)
+}
+
+/* Garis pemisah putus-putus */
+.summary-divider {
+    border: none;
+    border-top: 1px dashed #e0d0d0;
+    margin: 1rem 0
+}
+
+/* Baris total harga */
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1rem;
+    font-weight: 700
+}
+
+/* Angka total harga (besar) */
+.summary-total-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--maroon)
+}
+
+/* Tombol "Pesan Sekarang" */
+.btn-book {
+    width: 100%;
+    margin-top: 1.25rem;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-light) 100%);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: .95rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all .2s;
+    box-shadow: 0 4px 16px rgba(128, 0, 32, .3)
+}
+
+/* Hover tombol pesan */
+.btn-book:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(128, 0, 32, .4)
+}
+
+/* ============================================================
+   SECTION DATA PENUMPANG
+   ============================================================ */
+
+/* Section data penumpang (tersembunyi default) */
+#passenger-section {
+    display: none;
+    background: var(--off-white)
+}
+
+/* Kartu form untuk setiap penumpang */
+.passenger-form-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 1.75rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow)
+}
+
+/* Judul kartu penumpang */
+.passenger-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--maroon);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 8px
+}
+
+/* Grid 2 kolom untuk form penumpang */
+.form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem
+}
+
+/* Grid 3 kolom untuk form penumpang */
+.form-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem
+}
+
+/* ============================================================
+   SECTION PEMBAYARAN
+   ============================================================ */
+
+/* Section pembayaran (tersembunyi default) */
+#payment-section {
+    display: none;
+    background: var(--off-white)
+}
+
+/* Grid pembayaran: metode kiri + ringkasan kanan */
+.payment-grid {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    /* Kiri fleksibel, kanan tetap 380px */
+    gap: 1.5rem;
+    align-items: start
+}
+
+/* Kartu metode pembayaran */
+.payment-methods {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 1.75rem;
+    box-shadow: var(--shadow)
+}
+
+/* Grup metode pembayaran (misal: Transfer Bank, E-Wallet) */
+.payment-method-group {
+    margin-bottom: 1.5rem
+}
+
+/* Label grup metode pembayaran */
+.payment-group-label {
+    font-size: .7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--gray);
+    margin-bottom: .75rem
+}
+
+/* Setiap opsi metode pembayaran */
+.payment-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1.5px solid #e0d0d0;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all .2s
+}
+
+/* Opsi pembayaran saat di-hover atau dipilih */
+.payment-option:hover,
+.payment-option.selected {
+    border-color: var(--maroon);
+    background: var(--maroon-pale)
+}
+
+/* Lingkaran radio button custom */
+.payment-radio {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid #ccc;
+    flex-shrink: 0;
+    position: relative;
+    transition: border-color .2s
+}
+
+/* Border radio jadi maroon saat dipilih */
+.payment-option.selected .payment-radio {
+    border-color: var(--maroon)
+}
+
+/* Titik isi di dalam radio yang dipilih */
+.payment-option.selected .payment-radio::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--maroon);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%)
+}
+
+/* Ikon/logo metode pembayaran */
+.payment-icon {
+    width: 40px;
+    height: 28px;
+    background: #f5f0f0;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .75rem;
+    font-weight: 700;
+    color: var(--maroon)
+}
+
+/* Nama metode pembayaran */
+.payment-name {
+    font-size: .875rem;
+    font-weight: 600;
+    flex: 1
+}
+
+/* Deskripsi singkat metode pembayaran */
+.payment-desc {
+    font-size: .75rem;
+    color: var(--gray)
+}
+
+/* ============================================================
+   SECTION TIKET / E-TICKET
+   ============================================================ */
+
+/* Section tiket (tersembunyi default, muncul setelah bayar) */
+#ticket-section {
+    display: none;
+    background: var(--gray-light)
+}
+
+/* Pembungkus tiket (dibatasi lebar) */
+.ticket-wrapper {
+    max-width: 680px;
+    margin: 0 auto
+}
+
+/* Kartu tiket utama */
+.ticket {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(128, 0, 32, .2)
+}
+
+/* Header tiket berwarna maroon */
+.ticket-header {
+    background: linear-gradient(135deg, var(--maroon-dark) 0%, var(--maroon) 60%, var(--maroon-light) 100%);
+    padding: 1.75rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden
+}
+
+/* Dekorasi emoji 🚂 di header tiket */
+.ticket-header::after {
+    content: '🚂';
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 6rem;
+    opacity: .06
+}
+
+/* Logo brand di tiket */
+.ticket-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--white)
+}
+
+/* Aksen emas pada logo tiket */
+.ticket-logo span {
+    color: var(--gold)
+}
+
+/* Nomor tiket / kode booking */
+.ticket-number {
+    font-family: 'DM Mono', monospace;
+    font-size: .8rem;
+    color: rgba(255, 255, 255, .7);
+    text-align: right
+}
+
+/* Kode booking yang dicetak tebal */
+.ticket-number strong {
+    display: block;
+    font-size: 1rem;
+    color: #fff;
+    margin-top: 2px
+}
+
+/* Area rute berangkat-tiba di tiket */
+.ticket-route {
+    padding: 1.75rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    border-bottom: 1px solid var(--gray-light)
+}
+
+/* Sisi kota (kiri = asal, kanan = tujuan) */
+.ticket-city {
+    flex: 1
+}
+
+/* Nama kota singkat (misal: JKT) */
+.ticket-city-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text)
+}
+
+/* Nama kota lengkap di bawah singkatan */
+.ticket-city-full {
+    font-size: .8rem;
+    color: var(--gray)
+}
+
+/* Jam berangkat/tiba */
+.ticket-city-time {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--maroon);
+    margin-top: 4px
+}
+
+/* Bagian tengah rute (panah dan durasi) */
+.ticket-route-mid {
+    text-align: center;
+    color: var(--maroon)
+}
+
+/* Panah arah perjalanan */
+.ticket-arrow {
+    font-size: 1.4rem;
+    display: block
+}
+
+/* Teks durasi perjalanan */
+.ticket-duration {
+    font-size: .7rem;
+    color: var(--gray);
+    margin-top: 4px
+}
+
+/* Body/isi tiket */
+.ticket-body {
+    padding: 1.5rem 2rem
+}
+
+/* Grid informasi tiket (kereta, kelas, gerbong, kursi, tanggal) */
+.ticket-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem
+}
+
+/* Label info tiket (kecil, uppercase) */
+.ticket-info-label {
+    font-size: .65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--gray);
+    margin-bottom: 4px
+}
+
+/* Nilai info tiket */
+.ticket-info-value {
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--text)
+}
+
+/* Garis pembagi putus-putus (seperti tiket robekan) */
+.ticket-divider {
+    border: none;
+    border-top: 2px dashed #e8dede;
+    margin: 0 -2rem 1.5rem;
+    /* Memanjang melewati padding kartu */
+    position: relative
+}
+
+/* Lingkaran lubang di kiri garis pembagi (efek tiket asli) */
+.ticket-divider::before,
+.ticket-divider::after {
+    content: '';
+    width: 24px;
+    height: 24px;
+    background: var(--gray-light);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%)
+}
+
+/* Lubang kiri */
+.ticket-divider::before {
+    left: -12px
+}
+
+/* Lubang kanan */
+.ticket-divider::after {
+    right: -12px
+}
+
+/* Area rincian pembayaran di tiket */
+.ticket-payment-section {
+    padding: 0 2rem 1.75rem
+}
+
+/* Judul bagian pembayaran */
+.ticket-payment-title {
+    font-size: .7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--maroon);
+    margin-bottom: .75rem
+}
+
+/* Baris rincian harga (label kiri, nilai kanan) */
+.ticket-payment-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: .82rem;
+    color: var(--gray);
+    padding: 4px 0
+}
+
+/* Baris total bayar */
+.ticket-payment-total {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    padding: 10px 0 0;
+    border-top: 1px solid var(--gray-light);
+    margin-top: 6px
+}
+
+/* Angka total bayar (besar) */
+.ticket-payment-total-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--maroon)
+}
+
+/* Footer tiket (barcode + QR code) */
+.ticket-footer {
+    background: var(--maroon-pale);
+    padding: 1.25rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem
+}
+
+/* Barcode tiruan (teks monospace yang ditekan secara horizontal) */
+.ticket-barcode {
+    font-family: 'DM Mono', monospace;
+    font-size: 2rem;
+    letter-spacing: -1px;
+    color: var(--maroon);
+    line-height: 1;
+    transform: scaleX(.6);
+    /* Dipersempit secara horizontal */
+    transform-origin: left
+}
+
+/* Kotak QR Code (dibuat dari CSS grid) */
+.ticket-qr {
+    width: 72px;
+    height: 72px;
+    background: var(--white);
+    border-radius: 8px;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-template-rows: repeat(7, 1fr);
+    gap: 2px;
+    padding: 6px;
+    border: 2px solid var(--maroon)
+}
+
+/* Sel terisi dalam pola QR */
+.qr-cell {
+    background: var(--maroon);
+    border-radius: 1px
+}
+
+/* Sel kosong dalam pola QR */
+.qr-blank {
+    background: transparent
+}
+
+/* Area status tiket */
+.ticket-status {
+    text-align: right
+}
+
+/* Badge status tiket (misal: "DIKONFIRMASI") */
+.ticket-status-badge {
+    display: inline-block;
+    background: #e8f5e9;
+    color: #2e7d32;
+    border: 1.5px solid #4caf50;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: .8rem;
+    font-weight: 700;
+    margin-bottom: 6px
+}
+
+/* Catatan kecil di bawah status tiket */
+.ticket-note {
+    font-size: .7rem;
+    color: var(--gray)
+}
+
+/* Tombol aksi bawah tiket (Unduh PDF, Cetak, dll) */
+.ticket-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 1.5rem;
+    justify-content: center
+}
+
+/* Tombol aksi umum */
+.btn-action {
+    padding: 11px 24px;
+    border-radius: 10px;
+    font-size: .875rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all .2s;
+    display: flex;
+    align-items: center;
+    gap: 6px
+}
+
+/* Tombol aksi utama (solid maroon) */
+.btn-action-primary {
+    background: var(--maroon);
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 16px rgba(128, 0, 32, .3)
+}
+
+/* Hover tombol aksi utama */
+.btn-action-primary:hover {
+    background: var(--maroon-dark)
+}
+
+/* Tombol aksi sekunder (outline maroon) */
+.btn-action-secondary {
+    background: var(--white);
+    color: var(--maroon);
+    border: 1.5px solid var(--maroon)
+}
+
+/* Hover tombol aksi sekunder */
+.btn-action-secondary:hover {
+    background: var(--maroon-pale)
+}
+
+/* ============================================================
+   GRID PROMO / PENAWARAN
+   ============================================================ */
+
+/* Grid kartu promo (auto-fill, minimal 280px per kartu) */
+.promo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem
+}
+
+/* Kartu promo (background maroon) */
+.promo-card {
+    background: linear-gradient(135deg, var(--maroon-dark) 0%, var(--maroon) 100%);
+    border-radius: 16px;
+    padding: 1.5rem;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform .2s
+}
+
+/* Naik saat hover */
+.promo-card:hover {
+    transform: translateY(-3px)
+}
+
+/* Dekorasi lingkaran besar di sudut kanan bawah */
+.promo-card::after {
+    content: '';
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: rgba(255, 255, 255, .06);
+    border-radius: 50%;
+    bottom: -40px;
+    right: -30px
+}
+
+/* Tag kecil di atas kartu promo (misal: "SPECIAL") */
+.promo-tag {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--maroon-dark);
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: .7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    margin-bottom: .75rem
+}
+
+/* Judul promo */
+.promo-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 4px
+}
+
+/* Deskripsi promo */
+.promo-desc {
+    font-size: .8rem;
+    opacity: .8;
+    margin-bottom: 1rem
+}
+
+/* Angka diskon besar */
+.promo-discount {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--gold)
+}
+
+/* Kode promo */
+.promo-code {
+    font-family: 'DM Mono', monospace;
+    font-size: .8rem;
+    background: rgba(255, 255, 255, .15);
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-top: 6px;
+    display: inline-block
+}
+
+/* ============================================================
+   GRID RUTE POPULER
+   ============================================================ */
+
+/* Grid kartu rute populer */
+.routes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem
+}
+
+/* Kartu rute (putih, dengan hover border maroon) */
+.route-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 1.25rem;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: all .2s;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .04);
+    display: flex;
+    align-items: center;
+    gap: 12px
+}
+
+/* Hover kartu rute */
+.route-card:hover {
+    border-color: var(--maroon);
+    box-shadow: var(--shadow)
+}
+
+/* Ikon rute (kotak kiri) */
+.route-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--maroon-pale);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0
+}
+
+/* Info rute (kanan ikon) */
+.route-info {
+    flex: 1
+}
+
+/* Nama kota asal → tujuan */
+.route-cities {
+    font-weight: 600;
+    font-size: .9rem;
+    color: var(--text)
+}
+
+/* Info tambahan rute (misal: durasi, kereta) */
+.route-meta {
+    font-size: .75rem;
+    color: var(--gray);
+    margin-top: 2px
+}
+
+/* Harga mulai dari pada kartu rute */
+.route-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--maroon)
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+    background: var(--maroon-dark);
+    /* Background gelap maroon */
+    color: rgba(255, 255, 255, .7);
+    /* Teks putih semi-transparan */
+    padding: 3rem 2rem 1.5rem;
+    margin-top: 3rem
+        /* Jarak dari konten di atasnya */
+}
+
+/* Container isi footer */
+.footer-inner {
+    max-width: 1200px;
+    margin: 0 auto
+}
+
+/* Grid footer: brand (2x lebih lebar), 3 kolom link */
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem
+}
+
+/* Nama brand di footer */
+.footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--white);
+    margin-bottom: .75rem
+}
+
+/* Aksen emas pada brand footer */
+.footer-brand span {
+    color: var(--gold)
+}
+
+/* Tagline di bawah brand footer */
+.footer-tagline {
+    font-size: .825rem;
+    line-height: 1.7;
+    max-width: 240px
+}
+
+/* Judul kolom di footer */
+.footer-col-title {
+    font-size: .8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, .5);
+    margin-bottom: .75rem
+}
+
+/* Daftar link di footer */
+.footer-links {
+    list-style: none
+}
+
+/* Item dalam daftar footer */
+.footer-links li {
+    margin-bottom: 6px
+}
+
+/* Link di footer */
+.footer-links a {
+    color: rgba(255, 255, 255, .7);
+    text-decoration: none;
+    font-size: .85rem;
+    transition: color .2s;
+    cursor: pointer
+}
+
+/* Hover link footer berubah ke emas */
+.footer-links a:hover {
+    color: var(--gold)
+}
+
+/* Bagian bawah footer (copyright) */
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, .1);
+    padding-top: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    font-size: .75rem;
+    align-items: center
+}
+
+/* ============================================================
+   NOTIFIKASI TOAST (POJOK KANAN BAWAH)
+   ============================================================ */
+.notif {
+    position: fixed;
+    /* Menempel di layar */
+    bottom: 24px;
+    right: 24px;
+    background: var(--maroon);
+    color: #fff;
+    padding: 14px 20px;
+    border-radius: 12px;
+    font-size: .875rem;
+    font-weight: 500;
+    box-shadow: 0 8px 32px rgba(128, 0, 32, .4);
+    transform: translateY(100px);
+    /* Tersembunyi ke bawah secara default */
+    transition: transform .3s cubic-bezier(.34, 1.56, .64, 1);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 320px
+}
+
+/* Notifikasi muncul ke atas */
+.notif.show {
+    transform: translateY(0)
+}
+
+/* ============================================================
+   TABEL JADWAL KERETA
+   ============================================================ */
+
+/* Tabel jadwal kereta */
+.jadwal-table {
+    width: 100%;
+    border-collapse: collapse;
+    /* Hilangkan jarak antar sel */
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow)
+}
+
+/* Header tabel (berwarna maroon) */
+.jadwal-table th {
+    background: var(--maroon);
+    color: #fff;
+    padding: 12px 16px;
+    text-align: left;
+    font-size: .8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .5px
+}
+
+/* Sel data dalam tabel */
+.jadwal-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--gray-light);
+    font-size: .875rem
+}
+
+/* Highlight baris saat di-hover */
+.jadwal-table tr:hover td {
+    background: var(--maroon-pale)
+}
+
+/* Hapus border pada baris terakhir */
+.jadwal-table tr:last-child td {
+    border-bottom: none
+}
+
+/* ============================================================
+   BADGE STATUS (Tepat Waktu / Terlambat)
+   ============================================================ */
+
+/* Badge status umum */
+.badge-status {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: .7rem;
+    font-weight: 700
+}
+
+/* Badge "Tepat Waktu" (hijau) */
+.status-tepat {
+    background: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #4caf50
+}
+
+/* Badge "Terlambat" (oranye) */
+.status-terlambat {
+    background: #fff3e0;
+    color: #e65100;
+    border: 1px solid #ff9800
+}
+
+/* ============================================================
+   KARTU PESANAN (HALAMAN CEK PESANAN)
+   ============================================================ */
+
+/* Kartu pesanan */
+.order-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+    border: 1.5px solid transparent;
+    transition: all .2s;
+    cursor: pointer
+}
+
+/* Hover kartu pesanan */
+.order-card:hover {
+    border-color: var(--maroon)
+}
+
+/* Header kartu pesanan (ID pesanan + status) */
+.order-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem
+}
+
+/* Kode ID pesanan */
+.order-id {
+    font-family: 'DM Mono', monospace;  
+    font-size: .85rem;
+    color: var(--maroon);
+    font-weight: 600
+}
+
+/* Badge status pesanan */
+.order-status {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: .75rem;
+    font-weight: 700
+}
+
+/* Status pesanan dikonfirmasi (hijau) */
+.order-confirmed {
+    background: #e8f5e9;
+    color: #2e7d32
+}
+
+/* ============================================================
+   HALAMAN PROFIL PENGGUNA
+   ============================================================ */
+
+/* Kartu profil */
+.profile-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.5rem
+}
+
+/* Avatar profil besar */
+.profile-avatar-big {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--maroon-dark);
+    margin: 0 auto 1rem;
+    /* Pusatkan dan beri jarak bawah */
+    border: 4px solid var(--maroon-pale)
+}
+
+/* ============================================================
+   FAQ / PERTANYAAN UMUM
+   ============================================================ */
+
+/* Kartu satu FAQ */
+.faq-item {
+    background: var(--white);
+    border-radius: 12px;
+    margin-bottom: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .04)
+}
+
+/* Pertanyaan FAQ (bisa diklik) */
+.faq-q {
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: .9rem;
+    display: flex;
+    justify-content: space-between;
+    /* Teks kiri, ikon panah kanan */
+    align-items: center;
+    transition: background .2s
+}
+
+/* Hover pada pertanyaan FAQ */
+.faq-q:hover {
+    background: var(--maroon-pale)
+}
+
+/* Jawaban FAQ (tersembunyi default dengan max-height 0) */
+.faq-a {
+    padding: 0 1.25rem;
+    font-size: .85rem;
+    color: var(--gray-dark);
+    line-height: 1.7;
+    max-height: 0;
+    /* Tersembunyi */
+    overflow: hidden;
+    transition: max-height .3s, padding .3s
+}
+
+/* Jawaban FAQ saat accordion dibuka */
+.faq-item.open .faq-a {
+    max-height: 200px;
+    /* Buka dengan animasi */
+    padding: 0 1.25rem 1rem
+}
+
+/* Pertanyaan FAQ yang sedang dibuka */
+.faq-item.open .faq-q {
+    background: var(--maroon-pale);
+    color: var(--maroon)
+}
+
+/* ============================================================
+   KARTU RIWAYAT PESANAN
+   ============================================================ */
+.history-order-card {
+    background: var(--white);
+    border: 1.5px solid var(--gray-light);
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all .2s
+}
+
+/* Hover kartu riwayat */
+.history-order-card:hover {
+    border-color: var(--maroon);
+    box-shadow: 0 4px 16px rgba(128, 0, 32, .1)
+}
+
+/* Grid form profil (2 kolom) */
+.profile-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem
+}
+
+/* ============================================================
+   ANIMASI UMUM - fadeInUp (untuk elemen yang muncul dari bawah)
+   ============================================================ */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px)
+            /* Mulai dari bawah */
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+/* Class untuk menerapkan animasi fadeInUp */
+.animate-in {
+    animation: fadeInUp .4s ease forwards
+        /* forwards = tahan di posisi akhir */
+}
+
+/* ============================================================
+   DEMO PANEL - Panel khusus mode demo/testing
+   ============================================================ */
+.demo-panel {
+    background: linear-gradient(135deg, #1a3a5c 0%, #2d6a9f 100%);
+    /* Gradient biru */
+    border-radius: 16px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap
+}
+
+/* Judul demo panel */
+.demo-title {
+    color: #fff;
+    font-weight: 700;
+    font-size: .9rem;
+    margin-bottom: 4px
+}
+
+/* Deskripsi demo panel */
+.demo-desc {
+    color: rgba(255, 255, 255, .75);
+    font-size: .78rem
+}
+
+/* Tombol aksi di demo panel */
+.btn-demo {
+    background: rgba(255, 255, 255, .15);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, .3);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: .8rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all .2s;
+    white-space: nowrap
+}
+
+/* Hover tombol demo */
+.btn-demo:hover {
+    background: rgba(255, 255, 255, .3)
+}
+
+/* Tombol demo berbahaya (misal: Reset Data) */
+.btn-demo-danger {
+    background: rgba(255, 100, 100, .2);
+    border-color: rgba(255, 100, 100, .4)
+}
+
+/* Hover tombol demo berbahaya */
+.btn-demo-danger:hover {
+    background: rgba(255, 100, 100, .35)
+}
+
+/* ============================================================
+   RESPONSIVE - TABLET (layar ≤ 900px)
+   ============================================================ */
+@media(max-width:900px) {
+
+    /* Form booking: ubah jadi 2 kolom */
+    .form-row {
+        grid-template-columns: 1fr 1fr
+    }
+
+    /* Sembunyikan tombol swap di tablet */
+    .form-row .swap-btn {
+        display: none
+    }
+
+    /* Kartu kereta: 2 kolom */
+    .train-card-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem
+    }
+
+    /* Layout kursi: 1 kolom (peta di atas, ringkasan di bawah) */
+    .seat-layout {
+        grid-template-columns: 1fr
+    }
+
+    /* Grid pembayaran: 1 kolom */
+    .payment-grid {
+        grid-template-columns: 1fr
+    }
+
+    /* Footer: 2 kolom */
+    .footer-grid {
+        grid-template-columns: 1fr 1fr
+    }
+
+    /* Sembunyikan navigasi di tablet */
+    nav {
+        display: none
+    }
+
+    /* Grid info tiket: 2 kolom */
+    .ticket-info-grid {
+        grid-template-columns: 1fr 1fr
+    }
+}
+
+/* ============================================================
+   RESPONSIVE - MOBILE (layar ≤ 600px)
+   ============================================================ */
+@media(max-width:600px) {
+
+    /* Form booking: 1 kolom */
+    .form-row {
+        grid-template-columns: 1fr
+    }
+
+    /* Kartu kereta: 1 kolom */
+    .train-card-inner {
+        grid-template-columns: 1fr
+    }
+
+    /* Grid form 2 dan 3 kolom: jadi 1 kolom */
+    .form-grid-2,
+    .form-grid-3 {
+        grid-template-columns: 1fr
+    }
+
+    /* Footer: 1 kolom */
+    .footer-grid {
+        grid-template-columns: 1fr
+    }
+
+    /* Sembunyikan label langkah di steps bar */
+    .step-label {
+        display: none
+    }
+
+    /* Input nama: 1 kolom */
+    .name-row {
+        grid-template-columns: 1fr
+    }
+
+    /* Tombol sosial: susun vertikal */
+    .social-btns {
+        flex-direction: column
+    }
+}
+
+/* ============================================================
+   CUSTOM SCROLLBAR (Browser Webkit: Chrome, Edge, Safari)
+   ============================================================ */
+
+/* Lebar scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px
+}
+
+/* Latar/track scrollbar */
+::-webkit-scrollbar-track {
+    background: var(--gray-light)
+}
+
+/* Thumb/pegangan scrollbar berwarna maroon */
+::-webkit-scrollbar-thumb {
+    background: var(--maroon);
+    border-radius: 3px
+}
+
+/* ============================================================
+   MODE CETAK (@print) - Atur tampilan saat dicetak ke printer
+   ============================================================ */
+@media print {
+
+    /* Sembunyikan semua elemen yang tidak perlu saat print */
+    header,
+    footer,
+    .ticket-actions,
+    nav,
+    .steps-bar,
+    #home-section,
+    #results-section,
+    #seat-section,
+    #passenger-section,
+    #payment-section,
+    #jadwal-section,
+    #cek-pesanan-section,
+    #promo-page-section,
+    #bantuan-section,
+    .modal-overlay {
+        display: none !important
+            /* !important agar tidak bisa di-override */
+    }
+
+    /* Hanya tampilkan section tiket saat print */
+    #ticket-section {
+        display: block !important
+    }
+
+    /* Hilangkan bayangan tiket saat dicetak (hemat tinta) */
+    .ticket {
+        box-shadow: none
+    }
+}
